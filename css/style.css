@@ -388,3 +388,32 @@ footer.ft2{background:var(--ink-d);padding:56px 0 0;overflow:hidden}
  .lang button{padding:8px 14px;font-size:12px}
  .nav.compact{width:240px}
 }
+
+/* ===== color lift v9: brand red/pink instead of flat white ===== */
+:root{--soft:#FFEEEB;--soft2:#FFDCD8}
+body{background:var(--soft)}
+/* marquee becomes a bold red band */
+.marq2{background:var(--red);color:#fff}
+.marq2 .tr2 i svg path,.marq2 .tr2 i svg{fill:#fff}
+/* light sections: warm pink gradient + soft red glow */
+.s2:not(.ive2){position:relative;overflow:hidden;background:linear-gradient(180deg,var(--soft) 0%,var(--soft2) 100%)}
+.s2:not(.ive2)::before{content:"";position:absolute;width:760px;height:760px;border-radius:50%;right:-240px;top:-200px;background:radial-gradient(closest-side,rgba(255,0,0,.20),rgba(255,0,0,0));pointer-events:none}
+.s2:not(.ive2)::after{content:"";position:absolute;width:620px;height:620px;border-radius:50%;left:-220px;bottom:-220px;background:radial-gradient(closest-side,rgba(255,90,70,.16),rgba(255,90,70,0));pointer-events:none}
+.s2:not(.ive2)>.wrap{position:relative;z-index:1}
+/* alternate gradient direction so sections don't repeat */
+.prob{background:linear-gradient(180deg,var(--soft2) 0%,var(--soft) 100%)!important}
+/* services: third card goes solid brand red */
+.bcard.pink{background:var(--red);color:#fff}
+.bcard.pink h3{color:#fff}
+.bcard.pink .lb{color:#fff;opacity:.9}
+.bcard.white{border-color:#ffc7c2;box-shadow:0 24px 60px -30px rgba(255,0,0,.35)}
+/* process numbers + rules in brand red */
+.p4 i{background:var(--red)}
+.p4 b{color:var(--red)}
+/* industries rows in red hairlines */
+.irows,.irows a{border-color:rgba(255,0,0,.35)}
+/* trust: white fades into pink, cards get red accent */
+.trust{background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)!important}
+.tc{background:#fff;border-color:#ffc7c2;box-shadow:0 24px 60px -34px rgba(255,0,0,.35)}
+.tc i{box-shadow:0 0 0 6px rgba(255,0,0,.14)}
+.ck li{color:var(--ink)}
