@@ -288,7 +288,14 @@ body.contact #island>span.p:last-child{color:#FF5F1F}body.contact #navwrap.dk #i
 .proto{font:500 11px ui-monospace,Menlo,monospace;color:#777;margin:18px 0 0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:860px){.ctw{grid-template-columns:minmax(0,1fr);gap:32px;padding:120px 18px 70px}.cth{position:static}.ops,.care,.fg{grid-template-columns:minmax(0,1fr)}.op{display:flex;align-items:center;gap:14px}.op .ic{width:72px;flex:none}.op b{margin:0}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#fff}#intro canvas{display:block;width:100%;height:100%;touch-action:manipulation;outline:0}
+html.intro,html.intro body{overflow:hidden}
+#mute{position:fixed;left:18px;bottom:18px;z-index:7;width:40px;height:40px;border-radius:50%;border:1px solid rgba(20,20,20,.12);background:#fff;color:#141414;cursor:pointer;display:grid;place-items:center}
+#mute[hidden]{display:none}#mute.off .w{display:none}#mute .x{display:none}#mute.off .x{display:block}
 </style></head><body>
+<div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
+<button type="button" id="mute" hidden aria-label="Mute sound" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="x" d="m23 9-6 6m0-6 6 6"/></svg></button>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
 <div id="seq"><div id="stage">
 <section id="s1">
@@ -406,7 +413,7 @@ function mk(site){const a=site.ac,D=[];
  const add=o=>{o.ax=FX+o.x;o.ay=FY+o.y;D.push(o);return o};
  const frame=add({name:'Frame / Home',type:'Frame',x:0,y:0,w:FW,h:FH,fill:'#ffffff',ind:false,html:''});frame.ax=FX;frame.ay=FY;frame.el=box({...frame,x:FX-170,y:FY,parent:cv,html:''});Object.assign(frame.el.style,{background:'#fff',border:'1px solid #E4E4E4',boxShadow:'0 24px 60px rgba(0,0,0,.12)',borderRadius:'6px',overflow:'hidden',zIndex:1});
  const mkEl=(o,extra)=>{o.el=box({...o,parent:frame.el,x:o.x,y:o.y});Object.assign(o.el.style,extra||{});return o};
- const nav=mkEl(add({name:'Nav',type:'Frame',x:168,y:10,w:144,h:30,fill:'#ffffff',ind:true,html:`<div style="height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:9px;font-weight:600;color:#141414"><span>EN</span><svg width="17" height="16" viewBox="0 0 161 150" fill="#FF5F1F" style="display:block"><path d="M47.53 104L0 102.35 99.79 55.05 47.42 150Z"/><path d="M113.44 46L160.97 47.58 61.25 95.03 113.48 0Z"/></svg><span>Contact</span></div>`}),{borderRadius:'15px',background:'#FFF3EC',border:'1px solid #FFE3D5',boxShadow:'0 6px 18px rgba(255,95,31,.25)'});
+ const nav=mkEl(add({name:'Nav',type:'Frame',x:168,y:10,w:144,h:30,fill:'#ffffff',ind:true,html:`<div style="height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:9px;font-weight:600;color:#141414"><span>${site.lg||'EN'}</span><svg width="17" height="16" viewBox="0 0 161 150" fill="#FF5F1F" style="display:block"><path d="M47.53 104L0 102.35 99.79 55.05 47.42 150Z"/><path d="M113.44 46L160.97 47.58 61.25 95.03 113.48 0Z"/></svg><span>${site.ct||'Contact'}</span></div>`}),{borderRadius:'15px',background:'#FFF3EC',border:'1px solid #FFE3D5',boxShadow:'0 6px 18px rgba(255,95,31,.25)'});
  const head=mkEl(add({name:'Headline',type:'Text',x:26,y:72,w:224,h:62}),{fontSize:'26px',fontWeight:900,lineHeight:'1.1',letterSpacing:'-.03em',overflow:'visible',opacity:0,color:'#141414'});head.el.style.clipPath='none';
  const sub=mkEl(add({name:'Subtext',type:'Text',x:26,y:142,w:200,h:32}),{fontSize:'10.5px',lineHeight:'1.45',color:'#666',overflow:'visible',opacity:0});sub.el.style.clipPath='none';
  const btn=mkEl(add({name:'Button',type:'Rectangle',x:26,y:190,w:104,h:30,fill:'#D8D8D8',html:`<div style="line-height:30px;text-align:center;font-size:10.5px;font-weight:700;color:#fff">${site.cta}</div>`}),{borderRadius:'15px',background:'#D8D8D8',transition:'background .5s',boxShadow:'0 8px 18px rgba(0,0,0,.14)'});
@@ -548,13 +555,138 @@ q('#island .lo').addEventListener('click',close,true);
 q('#s5').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a&&B.classList.contains('contact')){e.preventDefault();e.stopPropagation();close();setTimeout(()=>a.click(),80)}},true);
 const pick=sel=>qa(sel).forEach(b=>b.onclick=()=>{qa(sel).forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});if(sel==='.op')q('#care').hidden=b.dataset.v==='one'});
 pick('.op');pick('.cr');
-const fields=qa('#cf input,#cf textarea'),err=(x,m)=>{q('#'+x.id+'-e').textContent=m;x.setAttribute('aria-invalid',!!m)};
+const fields=qa('#cf input,#cf textarea'),err=(x,m)=>{q('#'+x.id+'-e').textContent=m&&window.tr(m);x.setAttribute('aria-invalid',!!m)};
 fields.forEach(x=>x.oninput=()=>err(x,''));
 const send=()=>{let first;fields.forEach(x=>{const v=x.value.trim();let m='';if(x.required&&!v)m='Please fill this in.';if(x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))m='Enter a valid email.';err(x,m);if(m&&!first)first=x});
 if(first){first.focus();return}q('#cf').hidden=true;q('#cc').hidden=false;q('#code').focus();scrollTo({top:0,behavior:'smooth'})};
 q('#send').onclick=send;qa('#cf input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')send()});
-const ver=()=>{if(!/^\d{6}$/.test(q('#code').value)){q('#code-e').textContent="That code isn't right. Try again.";return}q('#cc').hidden=true;q('#cd').hidden=false};
+const ver=()=>{if(!/^\d{6}$/.test(q('#code').value)){q('#code-e').textContent=window.tr("That code isn't right. Try again.");return}q('#cc').hidden=true;q('#cd').hidden=false};
 q('#ver').onclick=ver;q('#code').onkeydown=e=>{if(e.key==='Enter')ver()};q('#code').oninput=()=>q('#code-e').textContent='';
 if(location.hash==='#contact')open();
 })()</script>
+<script>(()=>{const MN={"What do we do?": "Бид юу хийдэг вэ?", "Your business, built online.": "Таны бизнес онлайнд.", "Astrixe designs, codes and launches websites for small businesses. You bring the idea. We take it live.": "Astrixe жижиг бизнесүүдэд вэбсайт дизайнлаж, кодлож, нээж өгдөг. Санаа таных, амилуулах нь биднийх.", "Start a project": "Төсөл эхлүүлэх", "See how it works": "Яаж ажилладгийг үзэх", "What do you get?": "Та юу авах вэ?", "Three things. One team.": "Гурван ажил. Нэг баг.", "Design": "Дизайн", "Code": "Код", "Launch": "Нээлт", "Live": "Нээгдсэн", "We draw your site first, before any code. You see it and approve it.": "Код бичихээс өмнө сайтыг тань зурна. Та харж батална.", "We turn the approved design into a fast site that works on every phone and screen.": "Баталсан дизайныг бүх утас, дэлгэц дээр ажиллах хурдан сайт болгоно.", "We put it live on your own domain, then keep it running, backed up and secure.": "Таны домэйн дээр нээж, дараа нь тасралтгүй ажиллагаа, нөөц хуулбар, аюулгүй байдлыг хариуцна.", "Choose your option": "Сонголтоо хийх", "How does it work?": "Яаж ажилладаг вэ?", "From idea to live.": "Санаанаас сайт хүртэл.", "Tell us": "Хүсэлт", "Agree": "Тохиролцоо", "Build": "Бүтээх", "Fill in a short form about your business.": "Бизнесийнхээ тухай богино маягт бөглөнө.", "We reply by email and talk through the scope and price. Nothing starts until we both agree.": "Бид имэйлээр хариулж, ажлын хэмжээ, үнийг ярилцана. Хоёр тал зөвшөөрөх хүртэл ажил эхлэхгүй.", "We design it, you approve it, then we code it. You follow the progress on your own page.": "Бид дизайн гаргаж, та баталсны дараа кодолно. Явцыг өөрийн хуудаснаас харна.", "Your site launches, and monthly care keeps it running.": "Сайт тань нээгдэж, сарын үйлчилгээ түүнийг тасралтгүй ажиллуулна.", "What have we built?": "Бид юу бүтээсэн бэ?", "See it before you trust it.": "Харсныхаа дараа итгээрэй.", "Work 1": "Ажил 1", "Work 2": "Ажил 2", "Work 3": "Ажил 3", "Work 4": "Ажил 4", "Contact": "Холбогдох", "Tell us about your business. This is a request, not an order. Nothing is charged.": "Бизнесийнхээ тухай бидэнд хэлээрэй. Энэ бол захиалга биш, хүсэлт. Төлбөр авахгүй.", "Landing page": "Нэг хуудсан сайт", "Full website": "Бүтэн вэбсайт", "One-time project": "Нэг удаагийн ажил", "Landing page and Full website include monthly care, $39 or $59. One-time project has no monthly care, and the price is set by agreement.": "Нэг хуудсан сайт болон бүтэн вэбсайт сарын $39 эсвэл $59-ийн үйлчилгээтэй. Нэг удаагийн ажил сарын төлбөргүй, үнийг тохиролцоно.", "/month": "/сар", "Hosting, SSL and backups. Monitoring. 30 minutes of edits. Reply within 3 business days.": "Хостинг, SSL, нөөц хуулбар. Хяналт. 30 минутын засвар. Ажлын 3 өдөрт хариулна.", "Everything in $39, plus 1 hour of edits, reply within 1 business day, form and database monitoring, monthly report.": "$39-ийн бүх зүйл, дээр нь 1 цагийн засвар, ажлын 1 өдөрт хариу, маягт ба өгөгдлийн сангийн хяналт, сарын тайлан.", "Full name": "Овог нэр", "Email": "Имэйл", "Business name": "Бизнесийн нэр", "Current website (optional)": "Одоогийн вэбсайт (заавал биш)", "What does your business do?": "Танай бизнес юу хийдэг вэ?", "Phone (with country code)": "Утас (улсын кодтой)", "Country": "Улс", "City": "Хот", "Address": "Хаяг", "Test step: no email is sent. Enter any 6 digits.": "Туршилт: имэйл илгээгдэхгүй. Дурын 6 тоо оруулна уу.", "6-digit code": "6 оронтой код", "Send request": "Хүсэлт илгээх", "Test complete. Your request was not sent.": "Туршилт дууслаа. Таны хүсэлт илгээгдээгүй.", "The contact form is not connected yet.": "Холбоо барих маягт хараахан холбогдоогүй байна.", "Please fill this in.": "Энэ талбарыг бөглөнө үү.", "Enter a valid email.": "Зөв имэйл оруулна уу.", "That code isn't right. Try again.": "Код буруу байна. Дахин оролдоно уу.", "What we do": "Юу хийдэг", "What you get": "Юу авах", "How it works": "Яаж ажилладаг", "What we built": "Бүтээсэн ажил", "Ready?": "Бэлэн үү?", "Back to top": "Дээшээ", "We draw it first": "Эхлээд зурна", "Fast on any screen": "Бүх дэлгэцэд хурдан", "Live on your domain": "Таны домэйн дээр"};let lang='en';
+window.tr=t=>lang==='mn'&&MN[t]||t;
+const SEL='#hero .k,#hero h1,#hero p,#hero button,#hero .a a,#s2 .eye,#s2 h2,#s2 h3,#s2 .sc p,.v-live em,.lk,#s3 .eye,#s3 h2,#s3 h3,#s3 p,#s4 .eye,#s4 h2,#s4 .lead,.bc strong,.cth .eye,.cth h2,.cth p,.op b,.note,.cr em,.cr span,.fl2 label,#send,#cc h3,#cc label,#ver,#cd h3,#cd .proto,.fcta,.fl a,#island>span.p';
+const els=[...document.querySelectorAll(SEL)].map(el=>{const n=el.matches('.lk')?el.firstChild:null;return{el,n,en:(n?n.textContent:el._o!==undefined?el._o:el.textContent).trim()}});
+const sn=[...document.querySelectorAll('#sn a')].map(a=>[a,a.dataset.l]);
+const S=SITES[0],base={head:S.head,sub:S.sub,cta:S.cta,cards:S.cards.map(c=>[...c])};
+function apply(l){lang=l;document.documentElement.lang=l;
+els.forEach(o=>{const t=window.tr(o.en);if(o.n)o.n.textContent=t+' ';else{o.el._o=t;o.el.textContent=t}});
+sn.forEach(([a,en])=>a.dataset.l=window.tr(en));
+['head','sub','cta'].forEach(k=>S[k]=window.tr(base[k]));S.cards.forEach((c,i)=>{c[0]=window.tr(base.cards[i][0]);c[1]=window.tr(base.cards[i][1])});S.lg=l.toUpperCase();S.ct=window.tr('Contact');
+document.querySelectorAll('.fl2 small,#code-e').forEach(x=>x.textContent='');
+try{localStorage.setItem('ax-lang',l)}catch(e){}
+dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
+const g=document.getElementById('lsw'),b=[...g.querySelectorAll('button')];
+b.forEach((x,i)=>x.addEventListener('click',()=>apply(i?'mn':'en')));
+try{if(localStorage.getItem('ax-lang')==='mn')b[1].click()}catch(e){}
+})()</script>
+<script>
+(()=>{
+document.documentElement.classList.add('intro');scrollTo(0,0);setPause(true);
+const box=document.getElementById('intro'),mute=document.getElementById('mute'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,coarse=matchMedia('(pointer:coarse)').matches;
+const OR='#FF5F1F',INK='#141414',MONO='ui-monospace,Menlo,Consolas,monospace';
+const U=[[0,43.67],[32.98,28.04],[48.45,0],[48.40,19.63],[68.68,20.33],[35.70,35.96],[20.23,64],[20.28,44.37]];
+const SRC='<svg><pathfill="#FF5F1F"d="M0,43.7L33,28L48.5,0L68.7,20.3L20.2,64Z"/></svg>';
+let W=0,H=0,D=1,S=3,FS=150,parts=[],t0=null,mouse=null,ready=false,T=0;
+let ac=null,gain=null,src=null,buf=null;
+const cl=v=>Math.max(0,Math.min(1,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),ez=v=>v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2,soft=v=>-(Math.cos(Math.PI*v)-1)/2,mix=(a,b,v)=>a+(b-a)*v,to=(p,q,k)=>[mix(p[0],q[0],k),mix(p[1],q[1],k)];
+const M=p=>[W/2+(p[0]-34.34)*S,H/2+(p[1]-32)*S];
+function poly(c,P){c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()}
+function logo(c){poly(c,U.map(M));c.fill()}
+function word(c){c.font='900 '+FS+'px Inter,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('Astrixe',W/2,H/2)}
+function walk(v){const P=U.map(M),n=P.length,L=P.map((p,i)=>Math.hypot(P[(i+1)%n][0]-p[0],P[(i+1)%n][1]-p[1]));let d=v*L.reduce((a,b)=>a+b),i=0;const pts=[P[0]];while(i<n-1&&d>L[i]){d-=L[i];pts.push(P[++i])}const tip=to(P[i],P[(i+1)%n],Math.min(1,d/L[i]));pts.push(tip);return{pts,tip}}
+function sample(draw,n){const m=document.createElement('canvas');m.width=W;m.height=H;const c=m.getContext('2d',{willReadFrequently:true});draw(c);const d=c.getImageData(0,0,W,H).data;let area=0;for(let i=3;i<d.length;i+=4)if(d[i]>128)area++;
+const st=Math.max(2,Math.sqrt(area/n)),out=[];for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st)if(d[((y|0)*W+(x|0))*4+3]>128)out.push([x,y]);return{out:out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]),st}}
+function setup(){W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;S=Math.min(4.2,W/190,H/150);FS=Math.min(200,W*.23);
+const n=Math.round(Math.min(900,Math.max(380,W*1.2))),l=sample(logo,n),w=sample(word,n),N=w.out.length;
+parts=w.out.map((q,i)=>({a:l.out[Math.floor(i*l.out.length/N)],b:q,d:Math.random(),bend:(Math.random()-.5)*100,i,s1:l.st*1.55,s2:w.st*1.45}));cells=makeCells()}
+const CODE="const astrixe = { design, code, launch }; export default function Hero() { return <Site brand='Astrixe' />; } await studio.build(idea).then(launch); .hero { color: #FF5F1F; display: grid; } ",GL='<>{}[]/=;()#$01',HOLD=8,WEND=4.05;
+let cells=[],CW=8,CH=14;
+function makeCells(){CW=W<700?8:10;CH=W<700?14:17;const m=document.createElement('canvas');m.width=W;m.height=H;const c=m.getContext('2d',{willReadFrequently:true});word(c);const d=c.getImageData(0,0,W,H).data,md=Math.hypot(W/2,H/2*1.3),a=[];let i=0;
+for(let y=0;y<H;y+=CH)for(let x=0;x<W;x+=CW){const px=Math.min(W-1,x+(CW>>1)),py=Math.min(H-1,y+(CH>>1)),inW=d[(py*W+px)*4+3]>100,dist=Math.min(1,Math.hypot(px-W/2,(py-H/2)*1.3)/md),j=Math.random();
+a.push({x,y,ch:CODE[i++%CODE.length],w:inW,in:inW?.7+j*.25:1+dist*1.6+j*.12,out:1.9+dist*1.75+j*.14,r:Math.random()})}return a}
+// wave: name turns into code, code spreads out, and clears from the centre to reveal the hero
+function wave(u){g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.textAlign='left';g.textBaseline='top';g.font='600 '+(CH-2)+'px '+MONO;const tick=Math.floor(u*14);
+for(const k of cells){const gone=u>=k.out;if(!gone){g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(k.x,k.y,CW+.5,CH+.5)}
+if(u<k.in||u>k.out+.25)continue;const fresh=u-k.in<.25,hot=(k.w&&u<1.7)||fresh||gone||k.r<.07;g.fillStyle=hot?OR:INK;g.globalAlpha=gone?1-(u-k.out)/.25:hot?1:.35+k.r*.6;
+g.fillText(fresh||gone?GL[(tick+Math.floor(k.r*99))%GL.length]:k.ch,k.x,k.y+1)}
+const wa=1-seg(u,.7,1.05);if(wa>0){g.globalAlpha=wa;g.fillStyle=OR;word(g)}g.globalAlpha=1}
+function arrow(c,p){c.save();c.translate(p[0],p[1]);poly(c,[[0,0],[0,22],[6,17],[10,26],[14,24],[10,16],[17,16]]);c.fillStyle=INK;c.strokeStyle='#fff';c.lineWidth=1.5;c.fill();c.stroke();c.restore()}
+function scene(c,T0){const t=T0*1.2;c.setTransform(D,0,0,D,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);
+const front=mix(H/2-32*S-8,H/2+32*S+8,ez(seg(t,6,7))),v=soft(seg(t,.4,5.2));
+if(t<7){c.save();if(t>6){c.beginPath();c.rect(0,front,W,H);c.clip()}
+c.strokeStyle=OR;c.lineWidth=3;c.lineJoin=c.lineCap='round';if(v>0){const q=walk(v);c.beginPath();q.pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));if(v>=1)c.closePath();c.stroke()}
+c.globalAlpha=soft(seg(t,5.2,5.9));c.fillStyle=OR;logo(c);c.restore()}
+if(t<6.2){const out=[W*.82,H+30],s=M(U[0]);arrow(c,t<.4?to(out,s,ez(t/.4)):t<5.2?walk(v).tip:to(s,out,ez(seg(t,5.2,6.2))))}
+const solid=ez(seg(t,8.8,9.6)),edge=mix(W*.08,W*.92,solid);
+if(t>6){c.textAlign='center';c.textBaseline='middle';const tick=Math.floor(T0*12);parts.forEach(q=>{if(t<7&&q.a[1]>front)return;if(solid>0&&q.b[0]<edge)return;const k=ez(cl((t-7.1-q.d*.5)/1.2)),arc=Math.sin(Math.PI*k);
+c.fillStyle=OR;c.font='700 '+mix(q.s1,q.s2,k)+'px '+MONO;c.fillText(SRC[(q.i+(arc>.05?tick:0))%SRC.length],mix(q.a[0],q.b[0],k),mix(q.a[1],q.b[1],k)+arc*q.bend)})}
+if(solid>0){c.save();c.beginPath();c.rect(0,0,edge,H);c.clip();c.fillStyle=OR;word(c);c.restore()}}
+// intro = sound effects synced to the picture; hero = soundtrack
+const MVOL=.05,SVOL=1.4,AT=f=>.4+4.8*Math.acos(1-2*f)/Math.PI;
+let E=null,master=null,mg=null,waveBuf=null,fxBuf=null,fxSrc=null,starting=false;
+async function renderSfx(rate,isWave){const map=a=>isWave?a-9.2:a<6?a/1.2:a-1;const c=new OfflineAudioContext(2,Math.ceil((isWave?5:11)*rate),rate),out=c.createGain();out.connect(c.destination);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const nb=c.createBuffer(1,rate*2,rate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
+const bus=(g,pan)=>{const p=c.createStereoPanner();p.pan.value=pan||0;g.connect(p);p.connect(out)};
+function tone(f,at,dur,vol,o){o=o||{};if((at>=9.2)!==!!isWave)return;at=map(at);const q=c.createOscillator(),g=c.createGain();q.type=o.type||'sine';q.frequency.setValueAtTime(f,at);if(o.to)q.frequency.exponentialRampToValueAtTime(o.to,at+dur);
+g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+(o.att||.004));g.gain.exponentialRampToValueAtTime(.0001,at+dur);q.connect(g);bus(g,o.pan);q.start(at);q.stop(at+dur+.05)}
+function noise(at,dur,vol,type,f0,f1,o){o=o||{};if((at>=9.2)!==!!isWave)return;at=map(at);const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=nb;q.loop=true;fl.type=type;fl.Q.value=o.q||1;
+fl.frequency.setValueAtTime(f0,at);fl.frequency.exponentialRampToValueAtTime(f1,at+dur);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+dur*(o.peak===undefined?.5:o.peak));g.gain.linearRampToValueAtTime(0,at+dur);
+q.connect(fl);fl.connect(g);bus(g,o.pan);q.start(at,rnd());q.stop(at+dur+.05)}
+// 1. drawing: pen friction follows the cursor's speed, a pluck at every corner
+if(!isWave){const q=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();q.buffer=nb;q.loop=true;fl.type='bandpass';fl.Q.value=2.2;const N=200,gv=new Float32Array(N),fv=new Float32Array(N);
+for(let i=0;i<N;i++){const p=i/(N-1),sp=Math.sin(Math.PI*p);gv[i]=.22*sp*(.75+.25*rnd());fv[i]=1600+2600*sp+500*rnd()}gv[N-1]=0;g.gain.setValueCurveAtTime(gv,.4/1.2,4);fl.frequency.setValueCurveAtTime(fv,.4/1.2,4);q.connect(fl);fl.connect(g);bus(g);q.start(.4/1.2);q.stop(5.3/1.2)}
+const P=U.map(p=>[p[0],p[1]]),L=P.map((p,i)=>Math.hypot(P[(i+1)%8][0]-p[0],P[(i+1)%8][1]-p[1])),tot=L.reduce((x,y)=>x+y),scale=[523,587,659,784,880,988,1175,1319];
+let d=0;for(let i=0;i<8;i++){const at=i?AT(d/tot):.4;tone(scale[i],at,.35,.09,{pan:(P[i][0]-34)/60});tone(scale[i]*2,at,.12,.03);d+=L[i]}
+// 2. fill: warm swell, then a bell
+noise(5.15,.8,.12,'lowpass',200,2600,{peak:.85});[262,392,523].forEach(f=>tone(f,5.2,1.2,.07,{att:.5}));
+tone(1568,5.9,1.1,.14);tone(2349,5.9,.7,.05);
+// 3. logo turns into code: typing ticks
+for(let at=6;at<8.3;at+=.035+rnd()*.05){noise(at,.018,.22,'highpass',3500,5000,{peak:.1,pan:rnd()*1.2-.6});if(rnd()<.3)tone(1800+rnd()*1600,at,.035,.035,{type:'square',pan:rnd()*1.2-.6})}
+// 4. name lands: riser into a soft impact and chord
+noise(7.9,1.1,.2,'bandpass',300,6000,{peak:.95});
+tone(150,9,.8,.55,{to:42});noise(9,.25,.18,'lowpass',900,120,{peak:.02});[523,659,784,1047].forEach((f,i)=>tone(f,9+i*.025,1.3,.075));
+// 5. code wave: wide whoosh and fast ticks spreading to both sides
+noise(9.25,1.5,.34,'bandpass',250,4200,{q:.8,peak:.6,pan:-.5});noise(9.4,1.6,.3,'bandpass',350,5200,{q:.8,peak:.6,pan:.5});
+for(let at=9.25;at<11.6;at+=.018+rnd()*.03){const w=Math.min(1,(at-9.25)/2);noise(at,.014,.16*(1-w*.6),'highpass',4000,6000,{peak:.1,pan:(rnd()*2-1)*w})}
+// 6. hero clears: airy shimmer
+noise(10.4,1.8,.07,'highpass',5000,9000,{peak:.35});[784,1175,1568,2093].forEach((f,i)=>tone(f,10.45+i*.16,1.6,.045,{att:.03,pan:i%2?.4:-.4}));
+return c.startRendering()}
+function ramp(node,v,sec){if(!node)return;const p=node.gain,n=ac.currentTime;p.cancelScheduledValues(n);p.setValueAtTime(p.value,n);p.linearRampToValueAtTime(v,n+sec)}
+const wait=()=>E===null;
+function playSfx(){if(fxSrc){try{fxSrc.stop()}catch(e){}fxSrc=null}const b=wait()?fxBuf:waveBuf,off=wait()?T:T-E;if(!b||off>=b.duration)return;fxSrc=ac.createBufferSource();fxSrc.buffer=b;const g=ac.createGain();g.gain.value=SVOL;fxSrc.connect(g);g.connect(master);fxSrc.start(0,off)}
+function stopMusic(){if(src){try{src.stop()}catch(e){}src=null}}
+// soundtrack starts with ENTER
+function playMusic(){stopMusic();if(!buf||wait())return;src=ac.createBufferSource();src.buffer=buf;src.loop=true;mg=ac.createGain();mg.gain.value=0;src.connect(mg);mg.connect(master);
+src.start();ramp(mg,MVOL,1.5)}
+async function audio(){if(ac){if(ac.state!=='running'){await ac.resume();playSfx();playMusic()}return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC||starting)return;starting=true;ac=new AC();ac.resume();master=ac.createGain();master.connect(ac.destination);
+fxBuf=await renderSfx(ac.sampleRate,false);waveBuf=await renderSfx(ac.sampleRate,true);playSfx();
+try{buf=await ac.decodeAudioData(await (await fetch('assets/music.mp3')).arrayBuffer())}catch(e){return}playMusic()}
+const btnY=()=>H/2+FS*.5+56,onBtn=p=>!!p&&Math.abs(p[0]-W/2)<84&&Math.abs(p[1]-btnY())<30;
+function press(e){if(wait()&&T>=HOLD&&!(e&&e.type==='click'&&!onBtn([e.clientX,e.clientY]))){E=T;if(ac&&ac.state==='running'){playSfx();playMusic();return}}audio()}
+let muted=false;document.addEventListener('visibilitychange',()=>ramp(master,document.hidden||muted?0:1,.4));
+mute.onclick=()=>{muted=!muted;mute.classList.toggle('off',muted);mute.setAttribute('aria-pressed',muted);if(!muted)audio();ramp(master,muted?0:1,.3)};
+let P=0;
+function bar(t){P=E===null?.9*Math.min(t/HOLD,1):.9+.1*seg(t,E,E+.35);const a=E===null?1:1-seg(t,E+.7,E+1.1);if(a<=0)return;
+const w=Math.min(240,W*.55),x=(W-w)/2,y=H-56;g.save();g.setTransform(D,0,0,D,0,0);g.globalAlpha=a;
+g.fillStyle='#fff';g.fillRect(x-14,y-32,w+28,46);g.fillStyle='#E8E8E8';g.fillRect(x,y,w,2);g.fillStyle=OR;g.fillRect(x,y,w*P,2);
+g.fillStyle='rgba(20,20,20,.45)';g.font='500 12px '+MONO;g.textAlign='center';g.textBaseline='middle';g.fillText(Math.round(P*100)+'%',W/2,y-16);g.restore()}
+function frame(now){if(done)return;requestAnimationFrame(frame);if(!ready)return;if(t0===null)t0=now-(RM?HOLD*1000:0);const t=T=(now-t0)/1000;
+
+if(wait()){scene(g,Math.min(t,HOLD));
+if(t<HOLD){cv.style.cursor='default'}else{cv.style.cursor=onBtn(mouse)?'pointer':'default';g.setTransform(D,0,0,D,0,0);g.globalAlpha=seg(t,HOLD,HOLD+.6)*(onBtn(mouse)?.8:.4);g.fillStyle=INK;g.font='500 14px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('E N T E R',W/2,btnY());g.globalAlpha=1}bar(t);return}
+const u=.7+t-E;cv.style.cursor='default';box.style.background='transparent';if(u<WEND&&!RM){wave(u);bar(t)}else finish()}
+cv.focus();
+cv.addEventListener('pointermove',e=>mouse=[e.clientX,e.clientY]);
+cv.addEventListener('pointerleave',()=>mouse=null);
+let done=false;const key=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press()}};cv.addEventListener('click',press);addEventListener('keydown',key);
+function finish(){done=true;box.remove();removeEventListener('keydown',key);document.documentElement.classList.remove('intro');mute.hidden=false;setPause(false);dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
+addEventListener('resize',()=>{if(ready&&!done)setup()});
+Promise.race([document.fonts.load('900 100px Inter'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{setup();ready=true;requestAnimationFrame(()=>requestAnimationFrame(audio))});
+requestAnimationFrame(frame);
+
+})();
+</script>
 </body></html>
