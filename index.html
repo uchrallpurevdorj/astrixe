@@ -105,10 +105,19 @@ body.desk.paused *,body.paused #s1 *{animation-play-state:paused!important}
 .sc p{font-size:15px;line-height:1.55;color:#555}
 .lk{display:inline-flex;align-items:center;gap:8px;margin-top:44px;font-weight:600;font-size:15px;color:#141414;text-decoration:none;border-bottom:2px solid #FF5F1F;padding-bottom:4px}
 .lk span{transition:transform .25s}.lk:hover span{transform:translateX(5px)}
-.v-design i{position:absolute;left:22px;height:14px;border-radius:7px;background:#E3E3E3;transform-origin:0 50%;animation:bar 4.5s ease-in-out infinite}
-.v-design .w1{top:26px;width:50%;background:#141414;height:18px}.v-design .w2{top:60px;width:78%;animation-delay:.2s}.v-design .w3{top:84px;width:64%;animation-delay:.4s}
-.v-design .w4{top:122px;width:90px;height:34px;border-radius:17px;background:#FF5F1F;animation-delay:.7s}
-.v-design .cu{position:absolute;left:0;top:0;width:12px;height:12px;border-left:12px solid #FF5F1F;border-top:7px solid transparent;border-bottom:7px solid transparent;animation:cur 4.5s ease-in-out infinite}
+.v-design{container-type:inline-size}
+.v-design .de{position:absolute;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+.v-design .d-h{left:7cqw;top:7cqw;width:52cqw;height:14cqw;font-size:5.8cqw;line-height:1.18;font-weight:800;letter-spacing:-.02em;color:#141414}
+.v-design .d-l{left:7cqw;top:25cqw;width:46cqw;height:6.5cqw;background:linear-gradient(#e3e3e3,#e3e3e3) 0 0/100% 2.2cqw no-repeat,linear-gradient(#e3e3e3,#e3e3e3) 0 100%/76% 2.2cqw no-repeat}
+.v-design .d-b{left:7cqw;top:36cqw;width:32cqw;height:9cqw;border-radius:9cqw;background:#FF5F1F;color:#fff;font-size:3.3cqw;font-weight:600;line-height:9cqw;text-align:center}
+.v-design .d-i{left:62cqw;top:7cqw;width:31cqw;height:38cqw;border-radius:3cqw;background:radial-gradient(circle at 68% 30%,#FF5F1F 0 4.5cqw,transparent 4.7cqw),linear-gradient(160deg,#FFEADF 55%,#FFD2BC)}
+.v-design .d-sel{position:absolute;border:1.5px solid #FF5F1F;box-sizing:border-box}
+.v-design .d-sel b{position:absolute;width:6px;height:6px;background:#fff;border:1.5px solid #FF5F1F}
+.v-design .d-sel b:nth-child(1){left:-4px;top:-4px}.v-design .d-sel b:nth-child(2){right:-4px;top:-4px}.v-design .d-sel b:nth-child(3){left:-4px;bottom:-4px}.v-design .d-sel b:nth-child(4){right:-4px;bottom:-4px}
+.v-design .d-ok{position:absolute;right:4cqw;bottom:3.5cqw;padding:2cqw 4cqw;border-radius:8cqw;background:#141414;color:#fff;font-size:3.3cqw;font-weight:600;line-height:1.3;transition:background .25s,scale .2s}
+.v-design .d-ok.yes{background:#22A06B}
+.v-design .d-cur{position:absolute;width:0;height:0}.v-design .d-cur svg{display:block;width:4.6cqw;height:5.1cqw;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.v-design .d-cur em{position:absolute;left:3cqw;top:4.4cqw;font-style:normal;font-size:2.8cqw;font-weight:600;line-height:1;color:#fff;padding:1.1cqw 2cqw;border-radius:4cqw;white-space:nowrap}
 @keyframes bar{0%,8%{transform:scaleX(0)}30%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 @keyframes cur{0%{transform:translate(20px,22px)}20%{transform:translate(160px,34px)}40%{transform:translate(150px,92px)}60%{transform:translate(60px,140px)}85%{transform:translate(250px,150px)}100%{transform:translate(20px,22px)}}
 .sc .v-code,.sc .v-live{container-type:inline-size;height:auto;aspect-ratio:920/560}
@@ -449,7 +458,7 @@ body.mob .bc .shot{overflow:hidden}
  <div class="eye rv">What do you get?</div>
  <h2 class="rv" style="--d:.05s">Three things. One team.</h2>
  <div class="g3">
-  <article class="sc rv" style="--d:.1s"><div class="vis v-design"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><b class="cu"></b></div><div class="no">01</div><h3>Design</h3><p>We draw your site first, before any code. You see it and approve it.</p></article>
+  <article class="sc rv" style="--d:.1s"><div class="vis v-design" aria-hidden="true"><div class="de d-h">Your business,<br>built online.</div><div class="de d-l"></div><div class="de d-b">Start a project</div><div class="de d-i"></div><div class="d-sel"><b></b><b></b><b></b><b></b></div><div class="d-ok">Approve</div><div class="d-cur d-a"><svg viewBox="0 0 18 20"><path d="M1 1 L1 15 L5 11.5 L8 18 L10.6 16.8 L7.7 10.4 L13 10 Z" fill="#FF5F1F" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em style="background:#FF5F1F">IVE</em></div><div class="d-cur d-u"><svg viewBox="0 0 18 20"><path d="M1 1 L1 15 L5 11.5 L8 18 L10.6 16.8 L7.7 10.4 L13 10 Z" fill="#141414" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em style="background:#141414">You</em></div></div><div class="no">01</div><h3>Design</h3><p>We draw your site first, before any code. You see it and approve it.</p></article>
   <article class="sc rv" style="--d:.2s"><div class="vis v-code" aria-hidden="true"><div class="ax-d"><i></i><i></i><i></i></div><span class="ax-tab">hero.html</span><div class="ax-code"></div><div class="ax-ok">&#10003;<em>Build passed</em></div></div><div class="no">02</div><h3>Code</h3><p>We turn the approved design into a fast site that works on every phone and screen.</p></article>
   <article class="sc rv" style="--d:.3s"><div class="vis v-live" aria-hidden="true"><div class="ax-bar"><i></i><i></i><i></i><span class="ax-url"></span><div class="ax-pr"></div></div>
 <div class="ax-site"><div class="ax-p" style="left:6cqw;top:17cqw;width:10cqw;height:3cqw;background:#FF5F1F"></div><div class="ax-p" style="left:6cqw;top:24cqw;font-size:5cqw;line-height:1.15;font-weight:800;color:#141414;white-space:nowrap"><span class="ax-h">Your business,</span><br><span class="ax-h">built online.</span></div><div class="ax-p" style="left:6cqw;top:40cqw;width:36cqw;height:2cqw;background:#ddd"></div><div class="ax-p" style="left:6cqw;top:45cqw;width:20cqw;height:6cqw;border-radius:6cqw;background:#FF5F1F"></div><div class="ax-p" style="left:56cqw;top:17cqw;width:38cqw;height:28cqw;background:#FFEADF"></div></div>
@@ -855,13 +864,31 @@ const r=((t-7.5)%1.2)/1.2;br.style.opacity=t>7.5?1-r:0;br.style.transform='scale
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(9.9);drawLive(9.9);drawBig(9.9)}else{let t0,t1=null;const sec=document.getElementById('s3');(function f(now){t0??=now;const T=(now-t0)/1000%10.5;if(window.mobStory)window.mobStory(now);else{draw(T);drawLive(T)}
 const r=big.getBoundingClientRect(),seen=sec.style.visibility!=='hidden'&&r.top<innerHeight&&r.bottom>0;
 if(window.mobStory){}else if(!seen)t1=null;else{t1??=now;drawBig(4.2+((now-t1)/1000)%12)}requestAnimationFrame(f)})(performance.now())}
+/* design card: draw, then approve */
+window.drawDesign=(()=>{const v=document.querySelector('.v-design'),q=c=>v.querySelector('.d-'+c),els=['h','l','b','i'].map(q),sel=q('sel'),ok=q('ok'),a=q('a'),u=q('u');
+ const R=[[7,7,52,14],[7,25,46,6.5],[7,36,32,9],[62,7,31,38]],cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,mix=(a,b,t)=>a+(b-a)*t;
+ const put=(e,x,y)=>{e.style.left=x+'cqw';e.style.top=y+'cqw'};
+ return t=>{let ax=48,ay=50,box=null;
+  R.forEach(([x,y,w,h],n)=>{const s=.2+n*.85,go=ez(cl((t-s)/.25)),k=ez(cl((t-s-.25)/.5));
+   els[n].style.clipPath=k>=1?'none':`inset(0 ${(1-k)*100}% ${(1-k)*100}% 0)`;els[n].style.opacity=k>0?1:0;
+   if(t>=s){const P=n?R[n-1]:null,px=P?P[0]+P[2]:48,py=P?P[1]+P[3]:50;
+    ax=go<1?mix(px,x,go):x+w*k;ay=go<1?mix(py,y,go):y+h*k;box=go<1?null:[x,y,w*k,h*k]}});
+  const away=ez(cl((t-3.6)/.5));if(away>0){ax=mix(ax,50,away);ay=mix(ay,46,away);box=null}
+  put(a,ax,ay);a.style.opacity=1-cl((t-4.1)/.3);
+  sel.style.display=box?'block':'none';if(box){put(sel,box[0],box[1]);sel.style.width=box[2]+'cqw';sel.style.height=box[3]+'cqw'}
+  const g=ez(cl((t-3.8)/.7)),yes=t>4.75,mn=document.documentElement.lang==='mn';
+  put(u,mix(70,84,g),mix(62,50.5,g));u.style.opacity=cl((t-3.8)/.2);
+  ok.style.opacity=cl((t-3.5)/.3);ok.style.scale=t>4.6&&t<4.85?.9:1;ok.classList.toggle('yes',yes);
+  const txt=yes?(mn?'\u2713 Батлагдсан':'\u2713 Approved'):(mn?'Батлах':'Approve');if(ok.textContent!==txt)ok.textContent=txt;
+  const you=mn?'Та':'You',em=u.querySelector('em');if(em.textContent!==you)em.textContent=you}})();
+drawDesign(6);
 /* phone scroll story */
 if(!document.body.classList.contains('desk')&&innerWidth<=860&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  document.body.classList.add('mob');
  const $=id=>document.getElementById(id),qa=(x,r=document)=>[...r.querySelectorAll(x)];
  const wrap=$('wrap'),cards=qa('#s2 .sc'),slot=cards[0].querySelector('.v-design'),head=qa('#s2 .wc>.eye,#s2 .wc>h2'),steps=qa('#s3 .st'),stepsBox=$('steps'),lf=$('lf'),works=qa('#s4 .bc'),sbig=$('s3live');
  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,offTop=e=>{let y=0,x=0;while(e){y+=e.offsetTop;x+=e.offsetLeft;e=e.offsetParent}return[x,y]};
- let codeT=null,liveT=null;
+ let codeT=null,liveT=null,desT=null;
  window.mobStory=now=>{const H=innerHeight;
   // hero window flies into the Design card
   const [x0,y0]=offTop(wrap),w0=wrap.offsetWidth,h0=wrap.offsetHeight,c=cards[0];
@@ -879,6 +906,8 @@ if(!document.body.classList.contains('desk')&&innerWidth<=860&&!matchMedia('(pre
   const cv=cards[1].querySelector('.vis'),lv=cards[2].querySelector('.vis');
   if(seen(cv))codeT??=now;else codeT=null;
   if(seen(lv))liveT??=now;else liveT=null;
+  if(p>=.86&&seen(slot))desT??=now;else desT=null;
+  drawDesign(desT===null?0:((now-desT)/1000)%7.5);
   draw(codeT===null?0:((now-codeT)/1000)%7);
   drawLive(liveT===null?5.4:5.4+((now-liveT)/1000)%6);
   // steps light up and the line follows the finger
