@@ -98,7 +98,7 @@ body.paused *{animation-play-state:paused!important}
 .rv.in{opacity:1;transform:none}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
 .sc{background:#F4F4F4;border-radius:26px;padding:22px 22px 30px;transition:transform .35s,box-shadow .35s,background .35s}
-.sc:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(20,20,20,.10);background:#fff}
+
 .sc .vis{height:190px;border-radius:16px;background:#fff;border:1px solid #E9E9E9;position:relative;overflow:hidden;margin-bottom:24px}
 .sc .no{font:500 12px ui-monospace,Menlo,monospace;color:#FF5F1F;margin-bottom:8px}
 .sc h3{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
@@ -170,8 +170,7 @@ body.desk #s2{z-index:1}body.desk #s3{z-index:5;background:#F4F4F4;visibility:hi
 body.desk #wrap{top:0;right:6vw;transform:none;transform-origin:0 0;z-index:2;pointer-events:none}
 body.desk #cam{animation:none}
 body.desk #fade{z-index:3}body.desk #hero{z-index:4}
-body.desk .sc{transition:none;will-change:transform,opacity}
-body.desk .sc:hover{transform:none;box-shadow:none;background:#F4F4F4}
+
 body.desk .v-design>*{visibility:hidden}
 body.desk .g3{margin-top:44px}
 body.desk .steps .line i{transition:none}
@@ -324,6 +323,19 @@ html.intro,html.intro body{overflow:hidden}
 #bg4,#bgc{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
 #s5{isolation:isolate}#s5>canvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #sn.gone{opacity:0!important;pointer-events:none}
+/* service cards: depth + pointer light */
+.sc,body.desk .sc{position:relative;background:#fff;border:1px solid #ECECEC;box-shadow:0 2px 6px rgba(20,20,20,.05),0 22px 48px -14px rgba(20,20,20,.18);transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.sc .vis{box-shadow:0 8px 20px -10px rgba(20,20,20,.16);transition:box-shadow .35s}
+.sc::before,.sc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s}
+.sc::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,95,31,.16),transparent 65%);z-index:2;mix-blend-mode:multiply}
+.sc::after{padding:2px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#FF5F1F,rgba(255,95,31,.12) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:3}
+.sc.hv{translate:0 -12px;border-color:transparent;box-shadow:0 4px 10px rgba(255,95,31,.08),0 40px 70px -18px rgba(255,95,31,.34)}
+.sc.hv::before,.sc.hv::after{opacity:1}
+.sc.hv .vis{box-shadow:0 18px 34px -12px rgba(20,20,20,.3)}
+.sc .no{display:inline-block;border-radius:999px;padding:3px 9px;margin-left:-9px;transition:background .3s,color .3s,margin .3s}
+.sc.hv .no{background:#FF5F1F;color:#fff;margin-left:0}
+.sc h3{width:fit-content;background:linear-gradient(#FF5F1F,#FF5F1F) left bottom/0 3px no-repeat;transition:background-size .45s}
+.sc.hv h3{background-size:100% 3px}
 </style></head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
@@ -510,6 +522,7 @@ if(D){
   if(n>=o.length){el.textContent=o;return}
   const a=document.createElement('span'),c=document.createElement('i'),b=document.createElement('span');
   a.textContent=o.slice(0,n);c.className='caret'+(n>0?'':' off');b.textContent=o.slice(n);b.style.visibility='hidden';el.replaceChildren(a,c,b)}
+ window.axWrap=wrap;wrap.style.transition='translate .35s cubic-bezier(.2,.8,.2,1)';
  function measure(){
   wrap.style.transform='none';cards[2].style.transform='none';
   wrap.style.top=Math.max(0,(innerHeight-wrap.offsetHeight)/2)+'px';
@@ -767,4 +780,11 @@ new IntersectionObserver(e=>{on=e[0].isIntersecting;run()},{rootMargin:'100px'})
 new IntersectionObserver(e=>{on2=e[0].isIntersecting;run()},{rootMargin:'100px'}).observe(ft);
 new ResizeObserver(()=>{size2();draw2(performance.now())}).observe(ft);
 addEventListener('scroll',side,{passive:true});addEventListener('resize',()=>{size();size2();draw(performance.now());draw2(performance.now());side()});size();size2()})()</script>
+<script>(()=>{const cards=[...document.querySelectorAll('#s2 .sc')],D=()=>document.body.classList.contains('desk');let x=-1,y=-1,cur=null,q=0;
+function hit(){q=0;let f=null;for(const c of cards){if(x<0||parseFloat(c.style.opacity||1)<.9)continue;const s=getComputedStyle(c.closest('#s2'));if(s.visibility==='hidden')continue;
+const r=c.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom+(c===cur?14:0)){f=c;c.style.setProperty('--mx',x-r.left+'px');c.style.setProperty('--my',y-r.top+'px')}}
+if(f!==cur){cur&&cur.classList.remove('hv');f&&f.classList.add('hv');cur=f;const w=window.axWrap;if(w&&D())w.style.translate=f===cards[0]?'0 -12px':''}}
+const ask=()=>{q||(q=requestAnimationFrame(hit))};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;ask()},{passive:true});
+addEventListener('scroll',()=>{ask();setTimeout(ask,450)},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{x=-1;ask()})})()</script>
 </body></html>
