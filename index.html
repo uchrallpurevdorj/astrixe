@@ -748,7 +748,7 @@ const sendCode=()=>run(async()=>{if(MAIL_API)await api({action:'send',email:mail
 const check=()=>run(async()=>{const v=q('#code').value.trim();if(!/^\d{6}$/.test(v))throw'wrong';if(MAIL_API)token=(await api({action:'check',email:mail(),code:v})).token;else if(v!==demo)throw'wrong';stage=2});
 // orders go through Supabase (mail + saved order); if it can't be reached, mail still goes out directly
 const ORDER_API='https://adcmcujfvycxyslkqtlb.supabase.co/functions/v1/order';
-const order=async body=>{let d;try{d=await(await fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json()}catch(e){return api({action:'request',...body})}if(!d.ok)throw d.error||'fail';return d};
+const order=async body=>{let d;try{d=await(await fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();if(typeof d.ok!=='boolean')throw 0}catch(e){return api({action:'request',...body})}if(!d.ok)throw d.error||'fail';return d};
 const request=()=>run(async()=>{if(MAIL_API){const data={};qa('#cf input,#cf textarea,#cf select').forEach(x=>data[x.id]=x.value.trim());data.service=q('.op.on b').textContent;data['email language']=mailLang()==='mn'?'Монгол':'English';if(!q('#care').hidden)data.care='$'+q('.cr.on').dataset.v+'/month';await order({email:mail(),token,data,lang:mailLang()})}q('#cc').hidden=true;q('#cd').hidden=false});
 q('#snc').onclick=sendCode;q('#again').onclick=sendCode;q('#chk').onclick=check;q('#ver').onclick=request;
 q('#back').onclick=()=>{stage=0;msg=null;token='';clearInterval(tick);left=0;q('#cc').hidden=true;q('#cf').hidden=false;q('#em').focus()};
