@@ -723,8 +723,8 @@ q('#send').onclick=send;qa('#cf input').forEach(x=>x.onkeydown=e=>{if(e.key==='E
 const MAIL_API='https://script.google.com/macros/s/AKfycby4U5AwuscJhArtBUFsYh__0dMCp-tgfZh2KSq2K2k2eC2hf5ziWlg9F0aNz3d6NFJh/exec';
 let stage=0,demo='',token='',left=0,tick=0,busy=false,msg=null;
 const T=(en,mn)=>document.documentElement.lang==='mn'?mn:en,mail=()=>q('#em').value.trim();
-// language of the emails: follows the site language until the visitor picks one
-let picked='';const mailLang=()=>picked||(document.documentElement.lang==='mn'?'mn':'en');
+// language of the emails: English unless the visitor picks Mongolian
+let picked='';const mailLang=()=>picked||'en';
 function paintLang(){q('#ml-l').textContent=T('Email language','Имэйл авах хэл');qa('.ml button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===mailLang()))}
 qa('.ml button').forEach(x=>x.onclick=()=>{picked=x.dataset.l;paintLang()});
 function paint(){const set=(id,t)=>q(id).textContent=t;
