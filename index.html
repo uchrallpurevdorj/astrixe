@@ -881,4 +881,35 @@ addEventListener('scroll',()=>{ask();setTimeout(ask,450)},{passive:true});docume
 
 <script>(()=>{const a=document.querySelector('.soc a[href^="mailto:"]');if(!a||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7));a.target='_blank';a.rel='noopener'})()</script>
+<style>/* visitor cursor */
+html.vc,html.vc *{cursor:none!important}
+html.vc input:not([type=checkbox]):not([type=radio]),html.vc textarea{cursor:text!important}
+#vc{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .15s}
+#vc.on{opacity:1}
+#vc svg{display:block;position:absolute;left:-1px;top:-1px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:1px 1px;transition:transform .18s}
+#vc em{position:absolute;left:15px;top:19px;font:600 11px/1 Inter,sans-serif;font-style:normal;color:#fff;background:#FF5F1F;border:1.5px solid #fff;padding:4px 8px 5px;border-radius:11px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:transform .18s,background .18s;transform-origin:left top}
+#vc.go svg{transform:scale(1.25)}
+#vc.go em{background:#141414;transform:scale(1.12)}
+#vc.down svg{transform:scale(.85)}
+</style>
+<script>
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const H=document.documentElement,c=document.createElement('div');c.id='vc';c.setAttribute('aria-hidden','true');
+ c.innerHTML='<svg width="22" height="25" viewBox="0 0 18 20"><path d="M1 1 L1 15 L5 11.5 L8 18 L10.6 16.8 L7.7 10.4 L13 10 Z" fill="#FF5F1F" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em></em>';
+ document.body.appendChild(c);const em=c.querySelector('em');let x=0,y=0,q=0;
+ const paint=()=>{q=0;c.style.transform=`translate(${x}px,${y}px)`;
+  const t=document.elementFromPoint(x,y),mn=H.lang==='mn';
+  const field=t&&t.closest('input:not([type=checkbox]):not([type=radio]),textarea');
+  const a=t&&t.closest('a,button,label,select,[role=button]:not(canvas)');
+  const out=a&&a.tagName==='A'&&a.target==='_blank'&&a.closest('.bento');
+  c.classList.toggle('on',!field);c.classList.toggle('go',!!a);
+  const txt=out?(mn?'Нээх ↗':'Open ↗'):(mn?'Та':'You');if(em.textContent!==txt)em.textContent=txt};
+ const ask=()=>{if(!q)q=requestAnimationFrame(paint)};
+ const off=()=>{H.classList.remove('vc');c.classList.remove('on')};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return off();x=e.clientX;y=e.clientY;H.classList.add('vc');ask()},{passive:true});
+ addEventListener('scroll',()=>{if(H.classList.contains('vc'))ask()},{passive:true,capture:true});
+ addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>{c.classList.remove('down');if(H.classList.contains('vc'))ask()});
+ H.addEventListener('mouseleave',off);addEventListener('blur',off);
+}
+</script>
 </body></html>
