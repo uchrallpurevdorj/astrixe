@@ -971,7 +971,7 @@ html.vc input:not([type=checkbox]):not([type=radio]),html.vc textarea{cursor:tex
 #vc.on,#vd.on{opacity:1}
 #vc>*,#vd>*{position:absolute;left:0;top:0;translate:-50% -50%}
 #vd i{width:6px;height:6px;border-radius:50%;background:#FF5F1F;box-shadow:0 0 0 1.5px #fff;transition:scale .25s}
-#vc .hud{width:40px;height:40px;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px rgba(255,255,255,.9));transition:scale .4s cubic-bezier(.3,1.4,.5,1)}
+#vc .hud{width:40px;height:40px;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px rgba(255,255,255,.9));transition:scale .4s cubic-bezier(.3,1.4,.5,1),opacity .2s}
 #vc .hud g{transform-origin:0 0}
 #vc .hud .tk{animation:vspin 40s linear infinite reverse}
 #vc .hud .ar{animation:vspin 18s linear infinite}
@@ -979,15 +979,15 @@ html.vc input:not([type=checkbox]):not([type=radio]),html.vc textarea{cursor:tex
 #vc .hud path.tr{fill:#FF5F1F}#vc .hud path.ho{fill:#fff;stroke:#FF5F1F;stroke-width:2}
 #vc .hud text{font:700 13px ui-monospace,Menlo,Consolas,monospace;fill:#FF5F1F;text-anchor:middle;transition:opacity .2s}
 #vc .hal{width:26px;height:26px;border-radius:50%;background:rgba(255,95,31,.14);scale:0;transition:scale .35s cubic-bezier(.3,1.5,.5,1)}
-#vc .big{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FF8A55,#FF5F1F 62%);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 8px 20px -6px rgba(160,60,10,.55);color:#fff;font:700 8.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:grid;place-content:center;text-align:center;gap:2px;scale:0;transition:scale .4s cubic-bezier(.3,1.4,.5,1)}
-#vc .big b{font-size:13px;font-weight:500}
+#vc .big{padding:8px 14px;border-radius:99px;background:#FF5F1F;box-shadow:0 0 0 1.5px #fff,0 6px 16px -6px rgba(160,60,10,.55);color:#fff;font:700 12px/1 Inter,sans-serif;white-space:nowrap;scale:0;transition:scale .25s cubic-bezier(.3,1.4,.5,1)}
 #vc .pop{width:30px;height:30px;border-radius:50%;border:2px solid #FF5F1F;opacity:0}
 #vc .pop.go{animation:vpop .5s ease-out}
-#vc.link .hud{scale:.75}#vc.work .hud{scale:1.7}
+#vc.link .hud{scale:.75}#vc.work .hud{scale:.4;opacity:0}
+#vc.work .pop{display:none}
 #vc.link .hud text,#vc.work .hud text{opacity:0}
 #vc.link .hud .ar{animation-duration:4s}
 #vc.link .hal{scale:1}#vc.work .big{scale:1}
-#vc.down .hal{scale:.75}#vc.down .big{scale:.9}#vc.down .hud{scale:.85}#vc.link.down .hud{scale:.62}
+#vc.down .hal{scale:.75}#vc.down .big{scale:.94}#vc.down .hud{scale:.85}#vc.link.down .hud{scale:.62}
 #vd.work i{scale:0}
 @keyframes vspin{to{rotate:360deg}}
 @keyframes vpop{from{opacity:1;scale:.5}to{opacity:0;scale:1.9}}
@@ -1001,7 +1001,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const tri=(r,a,h,k='tr')=>`<path class="${k}" transform="rotate(${a}) translate(0 ${-r})" d="M${-h*.6} ${-h*.6}L${h*.6} ${-h*.6}L0 ${h*.7}Z"/>`;
  const num=(r,a)=>`<text transform="rotate(${a}) translate(0 ${-r+5})">00</text>`;
  const half=arc(70,-28,42,10)+arc(70,-62,-42,10,'stroke-dasharray=".1 16" stroke-linecap="round"')+tri(48,-55,22);
- const c=mk('vc',`<svg class="hud" viewBox="-100 -100 200 200"><g class="tk"><circle r="94" stroke-width="12" pathLength="192" stroke-dasharray="1.6 2.4"/></g><g class="sc"><g class="ar">${half}<g transform="rotate(180)">${half}</g></g></g></svg><div class="hal"></div><div class="big"><b>\u2197</b><span></span></div><div class="pop"></div>`);
+ const c=mk('vc',`<svg class="hud" viewBox="-100 -100 200 200"><g class="tk"><circle r="94" stroke-width="12" pathLength="192" stroke-dasharray="1.6 2.4"/></g><g class="sc"><g class="ar">${half}<g transform="rotate(180)">${half}</g></g></g></svg><div class="hal"></div><div class="big"><span></span></div><div class="pop"></div>`);
  const d=mk('vd','<i></i>');
  const sc=c.querySelector('.sc'),lab=c.querySelector('.big span'),pop=c.querySelector('.pop'),ease=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.2;
  let x=0,y=0,rx=0,ry=0,raf=0,dirty=true;
