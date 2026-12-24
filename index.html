@@ -820,18 +820,34 @@ src.start();ramp(mg,MVOL,1.5)}
 async function audio(){if(ac){if(ac.state!=='running'){await ac.resume();playSfx();playMusic()}return}const AC=window.AudioContext||window.webkitAudioContext;if(!AC||starting)return;starting=true;ac=new AC();ac.resume();master=ac.createGain();master.connect(ac.destination);
 fxBuf=await renderSfx(ac.sampleRate,false);waveBuf=await renderSfx(ac.sampleRate,true);playSfx();
 try{buf=await ac.decodeAudioData(await (await fetch('assets/music.mp3')).arrayBuffer())}catch(e){return}playMusic()}
-const btnY=()=>H/2+FS*.5+56,onBtn=p=>!!p&&Math.abs(p[0]-W/2)<84&&Math.abs(p[1]-btnY())<30;
+const btnY=()=>H-82,onBtn=p=>!!p&&Math.hypot(p[0]-W/2,p[1]-btnY())<46;
 function press(e){if(wait()&&T>=HOLD&&!(e&&e.type==='click'&&!onBtn([e.clientX,e.clientY]))){E=T;if(ac&&ac.state==='running'){playSfx();playMusic();return}}audio()}
 document.addEventListener('visibilitychange',()=>ramp(master,document.hidden?0:1,.4));
 let P=0;
-function bar(t){P=E===null?.9*Math.min(t/HOLD,1):.9+.1*seg(t,E,E+.35);const a=E===null?1:1-seg(t,E+.7,E+1.1);if(a<=0)return;
-const w=Math.min(240,W*.55),x=(W-w)/2,y=H-56;g.save();g.setTransform(D,0,0,D,0,0);g.globalAlpha=a;
-g.fillStyle='#fff';g.fillRect(x-14,y-32,w+28,46);g.fillStyle='#E8E8E8';g.fillRect(x,y,w,2);g.fillStyle=OR;g.fillRect(x,y,w*P,2);
-g.fillStyle='rgba(20,20,20,.45)';g.font='500 12px '+MONO;g.textAlign='center';g.textBaseline='middle';g.fillText(Math.round(P*100)+'%',W/2,y-16);g.restore()}
+// loading: progress line with stage readout, and the HUD ring that turns into ENTER
+function bar(t){P=E===null?Math.min(t/HOLD,1):1;const a=E===null?1:1-seg(t,E+.25,E+.65);if(a<=0)return;
+const mn=document.documentElement.lang==='mn',small=W<600,lw=Math.min(1040,W*(small?.86:.72)),x=(W-lw)/2,ry=btnY(),y=ry-72,done_=P>=1,hov=onBtn(mouse);
+g.save();g.setTransform(D,0,0,D,0,0);g.globalAlpha=a;
+g.fillStyle='#fff';g.fillRect(x-12,y-14,lw+24,44);g.beginPath();g.arc(W/2,ry,46,0,7);g.fill();
+g.fillStyle='#E6E6E6';g.fillRect(x,y,lw,1);g.fillStyle=OR;g.fillRect(x,y-.5,lw*P,2);
+for(let i=0;i<=4;i++){g.fillStyle=P>=i/4?OR:'#D4D4D4';g.fillRect(x+(lw-1)*i/4,y-5,1,4)}
+g.fillStyle=OR;const hx=x+lw*P;g.beginPath();g.moveTo(hx-5,y-11);g.lineTo(hx+5,y-11);g.lineTo(hx,y-3);g.closePath();g.fill();
+g.font='600 '+(small?10:12)+'px '+MONO;g.textBaseline='middle';
+g.textAlign='left';g.fillStyle=OR;g.fillText('\u25B8\u25B8',x,y+18);g.fillStyle=INK;g.fillText((done_?(mn?'БЭЛЭН':'READY'):(mn?'АЧААЛЖ БАЙНА':'LOADING'))+' \u2014 '+Math.round(P*100)+'%',x+(small?18:22),y+18);
+const stage=['SKETCH','DESIGN','CODE','LAUNCH'][Math.min(3,Math.floor(P*4))];g.textAlign='right';g.fillStyle='rgba(20,20,20,.6)';g.fillText((small?'':'ASTRIXE.COM/STUDIO')+'/'+stage,x+lw,y+18);
+// ring
+const spin=RM?0:t,R=34;g.translate(W/2,ry);g.strokeStyle=OR;
+g.save();g.rotate(-spin*.35);g.lineWidth=5;g.setLineDash([1.4,2.9]);g.beginPath();g.arc(0,0,R,0,Math.PI*2);g.stroke();g.restore();
+g.save();g.rotate(spin*(done_?.6:1.8));g.lineWidth=2;g.lineCap='round';for(let i=0;i<2;i++){g.rotate(Math.PI);g.beginPath();g.arc(0,0,R-8,-1.9,-.4);g.stroke();
+g.fillStyle=OR;g.beginPath();g.moveTo(R-13,-4);g.lineTo(R-7,2);g.lineTo(R-14,3);g.closePath();g.fill()}g.restore();
+if(done_){const q=E===null?seg(t,HOLD,HOLD+.45):1,r=(hov?23:21)*ez(q);g.fillStyle=hov?'#FF7A3D':OR;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();
+g.globalAlpha=a*q;g.fillStyle='#fff';g.font='700 10px Inter,sans-serif';g.textAlign='center';g.fillText(mn?'ОРОХ':'ENTER',0,.5)}
+else{g.fillStyle=OR;g.beginPath();g.arc(0,0,3+Math.sin(spin*4),0,Math.PI*2);g.fill()}
+g.restore()}
 function frame(now){if(done)return;requestAnimationFrame(frame);if(!ready)return;if(t0===null)t0=now-(RM?HOLD*1000:0);const t=T=(now-t0)/1000;
 
 if(wait()){scene(g,Math.min(t,HOLD));
-if(t<HOLD){cv.style.cursor='default'}else{cv.style.cursor=onBtn(mouse)?'pointer':'default';g.setTransform(D,0,0,D,0,0);g.globalAlpha=seg(t,HOLD,HOLD+.6)*(onBtn(mouse)?.8:.4);g.fillStyle=INK;g.font='500 14px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('E N T E R',W/2,btnY());g.globalAlpha=1}bar(t);return}
+cv.style.cursor=t>=HOLD&&onBtn(mouse)?'pointer':'default';bar(t);return}
 const u=.7+t-E;cv.style.cursor='default';box.style.background='transparent';if(u<WEND&&!RM){wave(u);bar(t)}else finish()}
 cv.focus();
 cv.addEventListener('pointermove',e=>mouse=[e.clientX,e.clientY]);
