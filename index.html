@@ -221,6 +221,7 @@ body.desk .cp .mk{margin:12px 12px 0}
 .big{flex:1;min-height:0;display:flex;align-items:center}
 #big{display:block;width:100%;height:auto;overflow:hidden}
 #big text{font:900 100px Inter,sans-serif;letter-spacing:-4px;fill:#fff;transition:transform 1s cubic-bezier(.2,.8,.15,1)}
+#big text.hot{fill:#FF5F1F}
 #big.wait text{transform:translateY(110px);transition:none}
 .fl{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 48px;padding:26px 0 28px;position:relative;font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
 .fl a{cursor:pointer;color:#fff}.fl a:hover{color:#FF5F1F}
@@ -515,7 +516,7 @@ body.mob .bc .shot{overflow:hidden}
 <div id="dz" aria-hidden="true"><canvas></canvas></div>
 <footer id="s5">
 <button class="fcta">Start a project</button>
-<div class="big"><svg id="big" role="img" aria-label="Astrixe" viewBox="0 0 433 107"><text x="0" y="0">astrixe</text></svg></div>
+<div class="big"><svg id="big" role="img" aria-label="Astrixe" viewBox="0 0 433 107"><defs><radialGradient id="hg"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="hm" maskUnits="userSpaceOnUse" x="-50" y="-150" width="600" height="300"><circle id="hc" r="0" fill="url(#hg)"/></mask></defs><text x="0" y="0">astrixe</text><text class="hot" x="0" y="0" mask="url(#hm)" aria-hidden="true">astrixe</text></svg></div>
 <nav class="fl"><a data-go="0">What we do</a><a data-go="1">What you get</a><a data-go="2">How it works</a><a data-go="3">What we built</a><a class="gotop">Back to top</a><div class="soc"><a href="https://www.instagram.com/the_d_arc/" target="_blank" rel="noopener" aria-label="Instagram" title="@the_d_arc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a><a href="mailto:uchrall.purevdorj@gmail.com" aria-label="Email uchrall.purevdorj@gmail.com" title="uchrall.purevdorj@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></a></div><span>&copy; 2026 Astrixe</span></nav>
 </footer>
 
@@ -931,7 +932,8 @@ function size2(){const D=Math.min(2,devicePixelRatio||1);FH=ft.clientHeight;cv2.
 function draw2(now){const t=RM?0:now/1000,S=TXT[document.documentElement.lang]||TXT.en,top=H-1,n0=Math.floor(top/ch),n1=Math.ceil((top+FH)/ch);
 g2.clearRect(0,0,W,FH);g2.font='700 '+(ch-7)+'px ui-monospace,Menlo,Consolas,monospace';g2.textAlign='center';g2.textBaseline='middle';
 for(let x=0;x<cols;x++)for(let y=n0;y<n1;y++){const k=hash(x,y),tick=Math.floor(t*3+k*9),n=hash(x,y,tick),c=n<.06?'<>/{}#01'[Math.floor(hash(y,x,tick)*8)]:S[(x+y*29)%S.length];
-if(c===' ')continue;g2.fillStyle=n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+dim(x,y,t)+')';g2.fillText(c,x*cw+cw/2,y*ch+ch/2-top)}}
+if(c===' ')continue;const h=window.axHot,q=h&&h.r>1?Math.max(0,1-Math.hypot(x*cw+cw/2-h.x,y*ch+ch/2-top-h.y)/(h.r*1.35)):0;
+g2.fillStyle=q>0?'rgba(255,95,31,'+Math.min(1,.15+q*1.5)+')':n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+dim(x,y,t)+')';g2.fillText(c,x*cw+cw/2,y*ch+ch/2-top)}}
 function size(){const D=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight+1;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);cw=W<700?9:12;ch=W<700?15:19;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch)}
 function draw(now){const t=RM?0:now/1000,r=box.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.35))),S=TXT[document.documentElement.lang]||TXT.en;
 g.clearRect(0,0,W,H);g.font='700 '+(ch-7)+'px ui-monospace,Menlo,Consolas,monospace';g.textAlign='center';g.textBaseline='middle';
@@ -946,7 +948,7 @@ if(d<0){if(k<(1+d/9)*.3)col=n<.05?'#FF5F1F':'rgba(20,20,20,'+(.25+(1+d/9)*.45)+'
 else if(d<6){if(k<(d+1)/7){g.fillStyle=n<.04?'#FF5F1F':'#141414';g.fillRect(x*cw,y*ch,cw+1,ch+1);col=k<.22?'#fff':'rgba(255,255,255,.35)'}else col=n<.05?'#FF5F1F':'#141414'}
 else col=n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+Math.max(dim(x,y,t),.18-(d-6)*.01)+')';
 if(col&&c!==' '){g.fillStyle=col;g.fillText(c,x*cw+cw/2,y*ch+ch/2)}}}}
-function loop(now){if(!on&&!on2){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<50)return;last=now;if(on)draw(now);if(on2)draw2(now)}
+function loop(now){if(!on&&!on2){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<(window.axHot&&window.axHot.r>1?30:50))return;last=now;if(on)draw(now);if(on2)draw2(now)}
 function side(){sn&&sn.classList.toggle('gone',box.getBoundingClientRect().top<innerHeight*.75)}
 const run=()=>{if((on||on2)&&!raf){size();size2();raf=requestAnimationFrame(loop)}};
 new IntersectionObserver(e=>{on=e[0].isIntersecting;run()},{rootMargin:'100px'}).observe(box);
@@ -964,6 +966,21 @@ addEventListener('scroll',()=>{ask();setTimeout(ask,450)},{passive:true});docume
 
 <script>(()=>{const a=document.querySelector('.soc a[href^="mailto:"]');if(!a||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7));a.target='_blank';a.rel='noopener'})()</script>
+<script>/* footer hover: neon orange light under the pointer */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const ft=document.getElementById('s5'),svg=document.getElementById('big'),dot=document.getElementById('hc'),h=window.axHot={x:0,y:0,r:0};
+let mx=-1,my=-1,raf=0;
+const frame=()=>{raf=0;const b=ft.getBoundingClientRect(),inside=mx>=0&&mx>=b.left&&mx<=b.right&&my>=b.top&&my<=b.bottom;
+ const want=inside?Math.min(190,innerWidth*.11):0,tx=mx-b.left,ty=my-b.top;
+ if(h.r<1&&inside){h.x=tx;h.y=ty}
+ if(inside){h.x+=(tx-h.x)*.28;h.y+=(ty-h.y)*.28}
+ h.r+=(want-h.r)*.16;if(h.r<.5&&!want)h.r=0;
+ const m=svg.getScreenCTM();if(m&&m.a){dot.setAttribute('cx',(h.x+b.left-m.e)/m.a);dot.setAttribute('cy',(h.y+b.top-m.f)/m.d);dot.setAttribute('r',h.r/m.a)}
+ if(Math.abs(want-h.r)>.5||(inside&&Math.abs(tx-h.x)+Math.abs(ty-h.y)>.5))raf=requestAnimationFrame(frame)};
+const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;ask()},{passive:true});
+addEventListener('scroll',ask,{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>{mx=-1;ask()})})()</script>
 <style>/* visitor cursor: Astrixe HUD ring */
 html.vc,html.vc *{cursor:none!important}
 html.vc input:not([type=checkbox]):not([type=radio]),html.vc textarea{cursor:text!important}
