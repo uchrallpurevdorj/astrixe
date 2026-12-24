@@ -77,7 +77,7 @@ border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(20,20,20,.10),
 #hero h1{font-size:40px}
 #wrap{right:-34vw;top:auto;bottom:-2vh;transform:none}
 }
-body.paused *{animation-play-state:paused!important}
+body.desk.paused *,body.paused #s1 *{animation-play-state:paused!important}
 #hero button{transition:transform .25s,box-shadow .25s}#hero button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,95,31,.35)}
 #hero a{transition:opacity .2s}#hero a:hover{opacity:1}
 #sn{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column}
@@ -407,7 +407,24 @@ body.desk #s3 h2{max-width:9em}
 .bc .go{grid-column:2;grid-row:1;align-self:center;font-size:12px;font-weight:700;color:#FF5F1F;white-space:nowrap}
 .bc:hover{border-color:#FF5F1F}.bc:hover .shot img{transform:scale(1.035)}
 @media(max-width:860px){.bento .bc.main,.bento .bc.side{grid-column:auto;grid-row:auto}#s4 .bento{grid-auto-rows:auto}.bc .shot{flex:none;aspect-ratio:3/2}.bc.side .shot{aspect-ratio:8/3}}
-</style></head><body>
+</style><style>/* phone scroll story */
+@media(max-width:860px){
+body.mob #s1{overflow:visible}body.mob #wrap{z-index:4;will-change:transform}
+body.mob .sec{overflow:clip}
+body.mob .g3{display:flex;flex-direction:column;gap:28px;padding-bottom:12vh}
+body.mob .g3 .sc{position:sticky;top:88px}body.mob .g3 .sc:nth-child(2){top:102px}body.mob .g3 .sc:nth-child(3){top:116px}
+body.mob .sc{transform-origin:50% 0}
+body.mob .sec .eye.rv,body.mob .sec h2.rv{transform:none;transition:none}
+body.mob .sec .eye.rv.in,body.mob .sec h2.rv.in{animation:mwipe .9s steps(22) var(--d,0s) both}
+@keyframes mwipe{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
+body.mob .steps .line i{transition:none}
+body.mob .st .n{transition:background .3s,color .3s,border-color .3s,scale .3s}
+body.mob .st.act .n{background:#FF5F1F;border-color:#FF5F1F;color:#fff;scale:1.12}
+body.mob .st.rv:not(.in){transform:translateX(28px)}
+body.mob .bc .shot{overflow:hidden}
+}
+</style>
+</head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
 <div id="seq"><div id="stage">
@@ -823,7 +840,8 @@ let last=-1;
 function draw(t){let n=Math.floor(cl(t/3.6)*N);
 if(n!==last){last=n;let done=false;code.innerHTML=L.map((l,i)=>{let h='';for(const[c,s]of l){const k=Math.min(n,s.length);if(k>0)h+='<span class="'+c+'">'+esc(s.slice(0,k))+'</span>';n-=k;if(k<s.length){if(!done){h+='<span class="car"></span>';done=true}n=0;break}}return'<span class="ln"><b>'+(i+1)+'</b>'+h+'</span>'}).join('')}
 const o=t>3.8;ok.style.opacity=o?1:0;ok.style.transform=o?'none':'translateY(4cqw) scale(.8)';
-const u='yourbusiness.com';url.textContent=u.slice(0,Math.floor(cl(t-4.2)*u.length));
+}
+function drawLive(t){const u='yourbusiness.com';url.textContent=u.slice(0,Math.floor(cl(t-4.2)*u.length));
 pr.style.width=cl((t-5.3)/1.6)*100+'%';pr.style.opacity=t<7.1?1:0;
 P.forEach((e,i)=>{const on=t>5.5+i*.26;e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(4cqw)'});
 const v=t>7.1;live.style.opacity=v?1:0;live.style.transform=v?'none':'scale(.5)';tick.style.strokeDashoffset=24*(1-cl((t-7.3)/.4));
@@ -834,9 +852,45 @@ bp.style.width=cl((t-5.3)/1.6)*100+'%';bp.style.opacity=t<7.1?1:0;
 BP.forEach((e,i)=>{const on=t>5.5+i*.26;e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(4cqw)'});
 const v=t>7.1;bl.style.opacity=v?1:0;bl.style.transform=v?'none':'scale(.5)';bt.style.strokeDashoffset=24*(1-cl((t-7.3)/.4));
 const r=((t-7.5)%1.2)/1.2;br.style.opacity=t>7.5?1-r:0;br.style.transform='scale('+(1+(t>7.5?r:0))+')'}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(9.9);drawBig(9.9)}else{let t0,t1=null;const sec=document.getElementById('s3');(function f(now){t0??=now;draw((now-t0)/1000%10.5);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(9.9);drawLive(9.9);drawBig(9.9)}else{let t0,t1=null;const sec=document.getElementById('s3');(function f(now){t0??=now;const T=(now-t0)/1000%10.5;if(window.mobStory)window.mobStory(now);else{draw(T);drawLive(T)}
 const r=big.getBoundingClientRect(),seen=sec.style.visibility!=='hidden'&&r.top<innerHeight&&r.bottom>0;
-if(!seen)t1=null;else{t1??=now;drawBig(4.2+((now-t1)/1000)%12)}requestAnimationFrame(f)})(performance.now())}
+if(window.mobStory){}else if(!seen)t1=null;else{t1??=now;drawBig(4.2+((now-t1)/1000)%12)}requestAnimationFrame(f)})(performance.now())}
+/* phone scroll story */
+if(!document.body.classList.contains('desk')&&innerWidth<=860&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.body.classList.add('mob');
+ const $=id=>document.getElementById(id),qa=(x,r=document)=>[...r.querySelectorAll(x)];
+ const wrap=$('wrap'),cards=qa('#s2 .sc'),slot=cards[0].querySelector('.v-design'),head=qa('#s2 .wc>.eye,#s2 .wc>h2'),steps=qa('#s3 .st'),stepsBox=$('steps'),lf=$('lf'),works=qa('#s4 .bc'),sbig=$('s3live');
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,offTop=e=>{let y=0,x=0;while(e){y+=e.offsetTop;x+=e.offsetLeft;e=e.offsetParent}return[x,y]};
+ let codeT=null,liveT=null;
+ window.mobStory=now=>{const H=innerHeight;
+  // hero window flies into the Design card
+  const [x0,y0]=offTop(wrap),w0=wrap.offsetWidth,h0=wrap.offsetHeight,c=cards[0];
+  const [cx,cy]=offTop(c.parentNode),x1=cx+c.offsetLeft-c.parentNode.offsetLeft+slot.offsetLeft,y1=cy+slot.offsetTop,w1=slot.offsetWidth,h1=slot.offsetHeight;
+  const a=Math.max(0,y0-110),b=Math.max(a+200,y1-330),p=cl((scrollY-a)/(b-a)),e=ease(p),k=1+(w1/w0-1)*e;
+  wrap.style.transformOrigin='0 0';wrap.style.transform=p>0?`translate(${(x1-x0)*e}px,${(y1-y0)*e}px) scale(${k})`:'none';
+  wrap.style.clipPath=p>0?`inset(0 0 ${Math.max(0,h0-h1/k)*e}px 0 round 14px)`:'none';
+  wrap.style.opacity=1-cl((p-.86)/.14);wrap.style.visibility=p>=1?'hidden':'visible';
+  slot.style.opacity=cl((p-.82)/.18);
+  head.forEach(el=>el.style.opacity=cl((p-.6)/.3));
+  // cards stack on top of each other
+  cards.forEach((el,i)=>{const n=cards[i+1];let o=0;if(n){const r=el.getBoundingClientRect(),q=n.getBoundingClientRect();o=cl((r.bottom-q.top)/r.height)}
+   el.style.scale=1-.07*o;el.style.filter=o>.01?`brightness(${1-.12*o})`:'none'});
+  const seen=el=>{const r=el.getBoundingClientRect();return r.top<H*.8&&r.bottom>H*.2};
+  const cv=cards[1].querySelector('.vis'),lv=cards[2].querySelector('.vis');
+  if(seen(cv))codeT??=now;else codeT=null;
+  if(seen(lv))liveT??=now;else liveT=null;
+  draw(codeT===null?0:((now-codeT)/1000)%7);
+  drawLive(liveT===null?5.4:5.4+((now-liveT)/1000)%6);
+  // steps light up and the line follows the finger
+  const sr=stepsBox.getBoundingClientRect(),lp=cl((H*.66-sr.top)/(sr.height-40));
+  lf.style.setProperty('height',lp*100+'%','important');
+  steps.forEach(st=>st.classList.toggle('act',st.getBoundingClientRect().top<H*.66));
+  const br=sbig.getBoundingClientRect(),bp=cl((H-br.top)/(H*.75));
+  drawBig(4.2+bp*4.3+(bp>=1?((now/1000)%1.2):0));
+  sbig.style.scale=.86+.14*ease(bp);
+  // work cards open as they arrive
+  works.forEach(w=>{const r=w.getBoundingClientRect(),q=ease(cl((H-r.top)/(H*.55)));w.style.scale=.86+.14*q;w.querySelector('img').style.scale=1.22-.22*q})};
+}
 })()</script>
 <script>(()=>{const box=document.getElementById('dz'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),sn=document.getElementById('sn'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TXT={en:'ASTRIXE · DESIGN · CODE · LAUNCH · YOUR BUSINESS, BUILT ONLINE · START A PROJECT · ',mn:'ASTRIXE · ДИЗАЙН · КОД · НЭЭЛТ · БИЗНЕСЭЭ ОНЛАЙНД ГАРГААРАЙ · ХҮСЭЛТ ИЛГЭЭХ · '};
