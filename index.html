@@ -746,7 +746,10 @@ const run=async f=>{if(busy)return;busy=true;msg=null;paint();try{await f()}catc
 const count=()=>{clearInterval(tick);left=60;tick=setInterval(()=>{if(--left<=0)clearInterval(tick);paint()},1000)};
 const sendCode=()=>run(async()=>{if(MAIL_API)await api({action:'send',email:mail(),lang:mailLang()});else demo=String(Math.floor(100000+Math.random()*900000));stage=1;q('#code').value='';count();setTimeout(()=>q('#code').focus(),50)});
 const check=()=>run(async()=>{const v=q('#code').value.trim();if(!/^\d{6}$/.test(v))throw'wrong';if(MAIL_API)token=(await api({action:'check',email:mail(),code:v})).token;else if(v!==demo)throw'wrong';stage=2});
-const request=()=>run(async()=>{if(MAIL_API){const data={};qa('#cf input,#cf textarea,#cf select').forEach(x=>data[x.id]=x.value.trim());data.service=q('.op.on b').textContent;data['email language']=mailLang()==='mn'?'Монгол':'English';if(!q('#care').hidden)data.care='$'+q('.cr.on').dataset.v+'/month';await api({action:'request',email:mail(),token,data,lang:mailLang()})}q('#cc').hidden=true;q('#cd').hidden=false});
+// orders go through Supabase (mail + saved order); if it can't be reached, mail still goes out directly
+const ORDER_API='https://adcmcujfvycxyslkqtlb.supabase.co/functions/v1/order';
+const order=async body=>{let d;try{d=await(await fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json()}catch(e){return api({action:'request',...body})}if(!d.ok)throw d.error||'fail';return d};
+const request=()=>run(async()=>{if(MAIL_API){const data={};qa('#cf input,#cf textarea,#cf select').forEach(x=>data[x.id]=x.value.trim());data.service=q('.op.on b').textContent;data['email language']=mailLang()==='mn'?'Монгол':'English';if(!q('#care').hidden)data.care='$'+q('.cr.on').dataset.v+'/month';await order({email:mail(),token,data,lang:mailLang()})}q('#cc').hidden=true;q('#cd').hidden=false});
 q('#snc').onclick=sendCode;q('#again').onclick=sendCode;q('#chk').onclick=check;q('#ver').onclick=request;
 q('#back').onclick=()=>{stage=0;msg=null;token='';clearInterval(tick);left=0;q('#cc').hidden=true;q('#cf').hidden=false;q('#em').focus()};
 q('#code').onkeydown=e=>{if(e.key==='Enter')check()};q('#code').oninput=()=>{msg=null;paint()};

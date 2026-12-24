@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Astrixe Workspace</title>
+<link rel="icon" type="image/png" href="/assets/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#FF5F1F;--i:#141414;--g:#F4F4F4;--m:#6b6b6b;--l:#e4e4e4}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--g);color:var(--i);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--l)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--l);border-radius:12px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.btn{padding:11px 18px;border:0;border-radius:999px;background:var(--o);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.q{background:#fff;color:var(--i);border:1px solid var(--l)}.btn:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid var(--l);border-radius:20px;padding:22px}
+#auth{max-width:380px;margin:8vh auto;display:flex;flex-direction:column;gap:12px}
+#auth form{display:flex;flex-direction:column;gap:12px}
+#qr{width:200px;height:200px;align-self:center}
+.err{color:#c0280f;min-height:1.5em}.muted{color:var(--m)}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--l);background:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--i);border-color:var(--i);color:#fff}
+.cols{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+#list{display:flex;flex-direction:column;gap:8px}
+.row{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--l);border-radius:16px;padding:13px 15px;cursor:pointer}
+.row[aria-current=true]{border-color:var(--o);box-shadow:0 0 0 1px var(--o)}
+.row b{display:block}.row span{display:flex;justify-content:space-between;gap:8px;color:var(--m);font-size:13px}
+.tag{color:var(--o);font-weight:700}
+dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:16px 0}dt{color:var(--m)}dd{overflow-wrap:anywhere;white-space:pre-wrap}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#back{display:none}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.cols.open #list{display:none}.cols:not(.open) #detail{display:none}.cols.open #back{display:inline-block;margin-bottom:12px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="-1 -6 163 163" width="22" height="22" aria-hidden="true"><path fill="#FF5F1F" d="M47.5 104L0 102.3 99.8 55 47.4 150ZM113.4 46L161 47.6 61.3 95 113.5 0Z"/></svg>astrixe <span class="muted">workspace</span></div>
+  <div><button class="btn q" id="reload" hidden>Шинэчлэх</button> <button class="btn q" id="out" hidden>Гарах</button></div>
+</header>
+
+<div id="auth" class="card" hidden>
+  <form id="login">
+    <h2>Нэвтрэх</h2>
+    <input id="email" type="email" autocomplete="username" placeholder="Имэйл" aria-label="Имэйл" required>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг" required>
+    <button class="btn">Үргэлжлүүлэх</button>
+  </form>
+  <form id="mfa" hidden>
+    <h2 id="mfa-h">2 дахь баталгаажуулалт</h2>
+    <p id="mfa-p" class="muted"></p>
+    <img id="qr" alt="Authenticator апп-аар уншуулах QR код" hidden>
+    <p id="secret" class="muted" hidden></p>
+    <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 оронтой код" aria-label="6 оронтой код" required>
+    <button class="btn">Баталгаажуулах</button>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+</div>
+
+<main id="app" hidden>
+  <div class="chips" id="chips"></div>
+  <p class="err" id="apperr" role="alert"></p>
+  <div class="cols" id="cols">
+    <div id="list"></div>
+    <section><button class="btn q" id="back">← Жагсаалт</button><div class="card" id="detail"></div></section>
+  </div>
+</main>
+
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
+const db=createClient('https://adcmcujfvycxyslkqtlb.supabase.co','sb_publishable_wXdVAxZoa5pGAWCfFAPv8Q_xJrjRXBn');
+const $=s=>document.querySelector(s);
+const ST={new:'Шинэ',discussing:'Ярилцаж буй',agreed:'Тохирсон',in_progress:'Хийж буй',done:'Дууссан',cancelled:'Цуцалсан'};
+const LB={nm:'Нэр',bn:'Бизнес',em:'Имэйл',ph:'Утас',ws:'Вебсайт',bd:'Тайлбар',co:'Улс',cy:'Хот',ad:'Хаяг',service:'Үйлчилгээ',care:'Арчилгаа','email language':'Имэйлийн хэл'};
+let orders=[],filter='all',sel=null,factor=null;
+// every value from the form is client text: always set with textContent, never as HTML
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+
+async function route(){
+  $('#err').textContent='';
+  const {data:{session}}=await db.auth.getSession();
+  $('#out').hidden=!session;
+  if(!session){show('login');return}
+  const {data:a}=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(a.currentLevel==='aal2'){$('#auth').hidden=true;$('#app').hidden=false;$('#reload').hidden=false;load();return}
+  await secondStep();
+}
+function show(step){$('#app').hidden=true;$('#reload').hidden=true;$('#auth').hidden=false;$('#login').hidden=step!=='login';$('#mfa').hidden=step!=='mfa'}
+async function secondStep(){
+  const {data,error}=await db.auth.mfa.listFactors();
+  if(error)return fail(error);
+  show('mfa');
+  const ok=data.totp.find(f=>f.status==='verified');
+  $('#qr').hidden=$('#secret').hidden=!!ok;
+  if(ok){factor=ok.id;$('#mfa-p').textContent='Authenticator апп дээрх кодоо оруулна уу.';return}
+  for(const f of data.all.filter(f=>f.status!=='verified'))await db.auth.mfa.unenroll({factorId:f.id});
+  const e=await db.auth.mfa.enroll({factorType:'totp',friendlyName:'Astrixe Workspace'});
+  if(e.error)return fail(e.error);
+  factor=e.data.id;$('#qr').src=e.data.totp.qr_code;
+  $('#secret').textContent='QR уншихгүй бол энэ түлхүүрийг апп-даа оруул: '+e.data.totp.secret;
+  $('#mfa-p').textContent='Нэг л удаа: Google Authenticator апп-аар QR-ыг уншуулаад, гарсан кодыг оруул.';
+}
+const fail=e=>{$('#err').textContent='Болсонгүй: '+e.message};
+$('#login').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pw').value});$('#pw').value='';error?fail(error):route()};
+$('#mfa').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.mfa.challengeAndVerify({factorId:factor,code:$('#otp').value.trim()});$('#otp').value='';error?fail(error):route()};
+$('#out').onclick=async()=>{await db.auth.signOut();orders=[];sel=null;$('#list').replaceChildren();$('#detail').replaceChildren();route()};
+$('#reload').onclick=()=>load();
+$('#back').onclick=()=>{$('#cols').classList.remove('open')};
+
+async function load(){
+  const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});
+  $('#apperr').textContent=error?'Захиалга уншиж чадсангүй: '+error.message:'';
+  orders=data||[];if(sel)sel=orders.find(o=>o.id===sel.id)||null;
+  draw();detail();
+}
+const day=d=>new Date(d).toLocaleDateString('en-CA');
+function draw(){
+  $('#chips').replaceChildren(...['all',...Object.keys(ST)].map(k=>el('button',{className:'chip',textContent:(k==='all'?'Бүгд':ST[k])+' '+orders.filter(o=>k==='all'||o.status===k).length,ariaPressed:filter===k,onclick:()=>{filter=k;draw()}})));
+  const seen=orders.filter(o=>filter==='all'||o.status===filter);
+  $('#list').replaceChildren(...(seen.length?seen.map(o=>el('button',{className:'row',ariaCurrent:sel?.id===o.id,onclick:()=>{sel=o;$('#cols').classList.add('open');draw();detail()}},
+    el('b',{textContent:o.business||o.name||o.email}),
+    el('span',{},el('i',{textContent:o.code+' · '+day(o.created_at)}),el('i',{className:'tag',textContent:ST[o.status]})))):[el('p',{className:'muted',textContent:'Захиалга алга.'})]));
+}
+function detail(){
+  const box=$('#detail');
+  if(!sel){box.replaceChildren(el('p',{className:'muted',textContent:'Жагсаалтаас захиалга сонгоно уу.'}));return}
+  const o=sel,d={em:o.email,...o.details};delete d.order;
+  const st=el('select',{id:'st'},...Object.entries(ST).map(([v,t])=>el('option',{value:v,textContent:t,selected:v===o.status})));
+  const pn=el('textarea',{id:'pn',value:o.private_note}),cn=el('textarea',{id:'cn',value:o.client_note});
+  const msg=el('span',{className:'muted',role:'status'});
+  const save=el('button',{className:'btn',textContent:'Хадгалах',onclick:async()=>{
+    save.disabled=true;
+    const patch={status:st.value,private_note:pn.value,client_note:cn.value,updated_at:new Date().toISOString()};
+    const {error}=await db.from('orders').update(patch).eq('id',o.id);
+    save.disabled=false;
+    if(error){msg.textContent='Хадгалж чадсангүй: '+error.message;return}
+    Object.assign(o,patch);draw();msg.textContent='Хадгаллаа.';
+  }});
+  const reply=el('a',{className:'btn q',textContent:'Имэйл бичих',target:'_blank',rel:'noopener',href:'https://mail.google.com/mail/?authuser=astrixe.studio@gmail.com&view=cm&to='+encodeURIComponent(o.email)+'&su='+encodeURIComponent('Astrixe '+o.code)});
+  box.replaceChildren(
+    el('h2',{textContent:o.business||o.name||o.email}),el('p',{className:'muted',textContent:o.code+' · '+new Date(o.created_at).toLocaleString('en-CA')}),
+    el('dl',{},...Object.entries(d).filter(([,v])=>v).flatMap(([k,v])=>[el('dt',{textContent:LB[k]||k}),el('dd',{textContent:v})])),
+    el('label',{htmlFor:'st',textContent:'Төлөв'}),st,
+    el('label',{htmlFor:'pn',textContent:'Өөрийн тэмдэглэл (зөвхөн чи харна)'}),pn,
+    el('label',{htmlFor:'cn',textContent:'Үйлчлүүлэгчид харагдах тэмдэглэл (2-р шатанд)'}),cn,
+    el('div',{className:'acts'},save,reply,msg));
+}
+route();
+</script>
+</body>
+</html>
