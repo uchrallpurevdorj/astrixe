@@ -857,4 +857,6 @@ g.globalAlpha=1;
 for(let i=0;i<(W<761?6:14);i++){const v=(i*.618)%1,u=((t*(.025+.02*((i*.37)%1))+i*.173)%1),x=u*W,y=pt(u,v,t);glow(x,y,14,.45);g.fillStyle='#FF5F1F';g.beginPath();g.arc(x,y,2.4,0,7);g.fill()}}
 function loop(now){if(!on){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<33||sec.style.visibility==='hidden')return;last=now;draw(now)}
 new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(sec)})()</script>
+<script>(()=>{const a=document.querySelector('.soc a[href^="mailto:"]');if(!a||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7));a.target='_blank';a.rel='noopener'})()</script>
 </body></html>
