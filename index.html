@@ -718,8 +718,8 @@ fields.forEach(x=>x.oninput=()=>err(x,''));
 const send=()=>{let first;fields.forEach(x=>{const v=x.value.trim();let m='';if(x.required&&!v)m='Please fill this in.';if(x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))m='Enter a valid email.';err(x,m);if(m&&!first)first=x});
 if(first){first.focus();return}stage=0;msg=null;token='';q('#cf').hidden=true;q('#cc').hidden=false;paint();scrollTo({top:0,behavior:'smooth'})};
 q('#send').onclick=send;qa('#cf input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')send()});
-// email check: send a 6-digit code, check it, then send the request. MAIL_API empty = test mode, nothing is emailed
-const MAIL_API='';
+// email check: send a 6-digit code, check it, then send the request (Google Apps Script mail service)
+const MAIL_API='https://script.google.com/macros/s/AKfycby4U5AwuscJhArtBUFsYh__0dMCp-tgfZh2KSq2K2k2eC2hf5ziWlg9F0aNz3d6NFJh/exec';
 let stage=0,demo='',token='',left=0,tick=0,busy=false,msg=null;
 const T=(en,mn)=>document.documentElement.lang==='mn'?mn:en,mail=()=>q('#em').value.trim();
 function paint(){const set=(id,t)=>q(id).textContent=t;
