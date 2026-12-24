@@ -389,6 +389,13 @@ h1,h2,.sec p,.cth p{text-wrap:balance}
 .soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.soc{position:static;transform:none;width:100%;justify-content:center}}
 @media(max-width:760px){#s5 .fl .soc{grid-column:1/-1;margin:6px 0 2px}#s5 .fl .soc a{padding:0}}
+/* how it works: launch window */
+#s3live{position:relative;max-width:520px;margin:36px auto 0;pointer-events:none}
+#s3live .vis{position:relative;width:100%;aspect-ratio:920/560;container-type:inline-size;overflow:hidden;background:#fff;border:1px solid #EAEAEA;border-radius:16px;box-shadow:0 34px 70px -28px rgba(160,60,10,.38),0 0 0 8px rgba(255,255,255,.55)}
+body.desk #s3live{position:absolute;margin:0;max-width:none;transform-origin:0 0;z-index:0}
+body.desk #s3live::before{content:'';position:absolute;inset:-22% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(255,95,31,.22),transparent)}
+body.desk #s3 h2{max-width:9em}
+@media(max-width:760px){#s3{padding-bottom:56px!important}}
 </style></head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
@@ -423,7 +430,7 @@ h1,h2,.sec p,.cth p{text-wrap:balance}
  <a class="lk rv" href="#" style="--d:.35s">Choose your option <span>&rarr;</span></a>
 </div></section>
 
-<section class="sec alt" id="s3"><div class="bg bg-e" aria-hidden="true"><i class="grid"></i><canvas></canvas></div><div class="wc">
+<section class="sec alt" id="s3"><div class="bg bg-e" aria-hidden="true"><i class="grid"></i></div><div class="wc">
  <div class="eye rv">How does it work?</div>
  <h2 class="rv" style="--d:.05s">From idea to live.</h2>
  <div class="steps" id="steps"><div class="line"><i id="lf"></i></div>
@@ -432,6 +439,9 @@ h1,h2,.sec p,.cth p{text-wrap:balance}
   <div class="st rv" style="--d:.4s"><div class="n">3</div><h3>Build</h3><p>We design it, you approve it, then we code it. You follow the progress on your own page.</p></div>
   <div class="st rv" style="--d:.55s"><div class="n">4</div><h3>Live</h3><p>Your site launches, and monthly care keeps it running.</p></div>
  </div>
+ <div id="s3live"><div class="vis v-live" aria-hidden="true"><div class="ax-bar"><i></i><i></i><i></i><span class="ax-url"></span><div class="ax-pr"></div></div>
+<div class="ax-site"><div class="ax-p" style="left:6cqw;top:17cqw;width:10cqw;height:3cqw;background:#FF5F1F"></div><div class="ax-p" style="left:6cqw;top:24cqw;font-size:5cqw;line-height:1.15;font-weight:800;color:#141414;white-space:nowrap"><span class="ax-h">Your business,</span><br><span class="ax-h">built online.</span></div><div class="ax-p" style="left:6cqw;top:40cqw;width:36cqw;height:2cqw;background:#ddd"></div><div class="ax-p" style="left:6cqw;top:45cqw;width:20cqw;height:6cqw;border-radius:6cqw;background:#FF5F1F"></div><div class="ax-p" style="left:56cqw;top:17cqw;width:38cqw;height:28cqw;background:#FFEADF"></div></div>
+<div class="ax-live"><span class="ax-ring"></span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#22A06B"/><path class="ax-tick" d="M9 16.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24"/></svg><em>Live</em></div></div></div>
 </div></section>
 
 <section class="sec" id="s4"><div class="bg bg-b" id="bg4" aria-hidden="true"><i class="dot"></i><i class="gl" style="left:-12vmax;top:-12vmax"></i><i class="gl" style="right:-14vmax;bottom:-14vmax;animation-delay:-4s"></i><i class="sel" style="left:3%;top:14%;width:110px;height:64px"></i><i class="sel" style="left:8%;bottom:9%;width:170px;height:54px;animation-delay:-3s"></i><i class="sel" style="right:4%;bottom:12%;width:84px;height:84px;border-radius:50%;animation-delay:-5s"></i><span class="cr" style="left:7%;top:30%">Uchral</span><span class="cr k" style="left:91%;top:80%;animation-delay:-5s">IVE</span></div><div class="wc">
@@ -575,14 +585,21 @@ if(D){
   if(n>=o.length){el.textContent=o;return}
   const a=document.createElement('span'),c=document.createElement('i'),b=document.createElement('span');
   a.textContent=o.slice(0,n);c.className='caret'+(n>0?'':' off');b.textContent=o.slice(n);b.style.visibility='hidden';el.replaceChildren(a,c,b)}
- window.axWrap=wrap;wrap.style.transition='translate .35s cubic-bezier(.2,.8,.2,1)';
+ window.axWrap=wrap;
+ const live=$('s3live'),lv=q('.vis',cards[2]);s3.insertBefore(live,q('.wc',s3));
+ function placeLive(){live.style.transform='none';
+  const o=s3.getBoundingClientRect(),st=$('steps').getBoundingClientRect(),h2=h2P.getBoundingClientRect(),a=lv.getBoundingClientRect(),so=stage.getBoundingClientRect();
+  const top=96,room=st.top-o.top-top-24,w=Math.max(260,Math.min(innerWidth*.42,room*920/560,st.right-h2.right-28)),h=w*560/920;
+  const x=st.right-o.left-w,y=top+Math.max(0,(room-h)/2);
+  live.style.width=w+'px';live.style.left=x+'px';live.style.top=y+'px';
+  M.lx=a.left-so.left-x;M.ly=a.top-so.top-y;M.ls=a.width/w}wrap.style.transition='translate .35s cubic-bezier(.2,.8,.2,1)';
  function measure(){
   wrap.style.transform='none';cards[2].style.transform='none';
   wrap.style.top=Math.max(0,(innerHeight-wrap.offsetHeight)/2)+'px';
   const sr=stage.getBoundingClientRect(),r0=wrap.getBoundingClientRect(),r1=slot.getBoundingClientRect(),rc=cards[2].getBoundingClientRect();
   M={x0:r0.left-sr.left,y0:r0.top-sr.top,w0:r0.width,x1:r1.left-sr.left,y1:r1.top-sr.top,w1:r1.width,
    it:rc.top-sr.top,il:rc.left-sr.left,ir:sr.right-rc.right,ib:sr.bottom-rc.bottom};
-  update()}
+  placeLive();update()}
  let pz=null;
  const target=()=>clamp(-seq.getBoundingClientRect().top/(seq.offsetHeight-innerHeight));
  function update(){
@@ -603,12 +620,13 @@ if(D){
   cards[0].style.opacity=seg(P,.19,.23)*fo;
   [1,2].forEach(i=>{const o=seg(P,.23+.03*(i-1),.29+.03*(i-1));
    cards[i].style.opacity=o*(i===1?fo:1);cards[i].style.transform=`translateX(${(1-ease(o))*90}px)`});
-  [...cards[2].children].forEach(x=>x.style.opacity=1-seg(P,.37,.41));
+  [...cards[2].children].forEach(x=>x.style.opacity=x===lv?(P<.40?1:0):1-seg(P,.37,.41));
   lk.style.opacity=seg(P,.30,.33)*fo;bg2.style.opacity=seg(P,.17,.25)*fo;
   // the Launch card grows into Process
   const e=ease(seg(P,.40,.51)),po=P>=.40&&P<.815?1:0,m=1-e;
   s3.style.opacity=po;s3.style.visibility=po?'visible':'hidden';
   s3.style.clipPath=e<1?`inset(${M.it*m}px ${M.ir*m}px ${M.ib*m}px ${M.il*m}px round ${26*m}px)`:'none';
+  const le=1-e;live.style.transform=`translate(${M.lx*le}px,${M.ly*le}px) scale(${lerp(1,M.ls,le)})`;live.style.opacity=1-seg(P,.775,.81);
   const e1=seg(P,.445,.505);[eyeP,h2P].forEach(x=>{x.style.opacity=e1;x.style.transform=`translateY(${(1-e1)*16}px)`});
   const gone=1-seg(P,.775,.81);
   steps.forEach((st,i)=>{const a=.53+.04*i,o=seg(P,a,a+.045);st.style.opacity=o*gone;st.style.transform=`translateY(${(1-o)*26}px)`;st.classList.toggle('act',o>.6)});
@@ -627,6 +645,7 @@ if(D){
   scrollTo({top:i<4?seq.offsetTop+range*Pt[i]:$('s5').offsetTop,behavior:'smooth'})});
  q('a',hero).onclick=e=>{e.preventDefault();scrollTo({top:seq.offsetTop+(seq.offsetHeight-innerHeight)*.70,behavior:'smooth'})};
  const remeasure=()=>setTimeout(measure,60);
+ addEventListener('click',e=>{if(e.target.closest('#island'))remeasure()});
  addEventListener('resize',()=>{if((innerWidth>860&&!reduce0)!==D)location.reload();else remeasure()});
  document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);measure();
 }
@@ -799,7 +818,15 @@ pr.style.width=cl((t-5.3)/1.6)*100+'%';pr.style.opacity=t<7.1?1:0;
 P.forEach((e,i)=>{const on=t>5.5+i*.26;e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(4cqw)'});
 const v=t>7.1;live.style.opacity=v?1:0;live.style.transform=v?'none':'scale(.5)';tick.style.strokeDashoffset=24*(1-cl((t-7.3)/.4));
 const r=((t-7.5)%1.2)/1.2;ring.style.opacity=t>7.5?1-r:0;ring.style.transform='scale('+(1+(t>7.5?r:0))+')'}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(9.9);else{let t0;(function f(now){t0??=now;draw((now-t0)/1000%10.5);requestAnimationFrame(f)})(performance.now())}
+const big=document.getElementById('s3live'),b=c=>big.querySelector('.ax-'+c),bu=b('url'),bp=b('pr'),bl=b('live'),bt=b('tick'),br=b('ring'),BP=[...b('site').children];
+function drawBig(t){const u='yourbusiness.com';bu.textContent=u.slice(0,Math.floor(cl(t-4.2)*u.length));
+bp.style.width=cl((t-5.3)/1.6)*100+'%';bp.style.opacity=t<7.1?1:0;
+BP.forEach((e,i)=>{const on=t>5.5+i*.26;e.style.opacity=on?1:0;e.style.transform=on?'none':'translateY(4cqw)'});
+const v=t>7.1;bl.style.opacity=v?1:0;bl.style.transform=v?'none':'scale(.5)';bt.style.strokeDashoffset=24*(1-cl((t-7.3)/.4));
+const r=((t-7.5)%1.2)/1.2;br.style.opacity=t>7.5?1-r:0;br.style.transform='scale('+(1+(t>7.5?r:0))+')'}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(9.9);drawBig(9.9)}else{let t0,t1=null;const sec=document.getElementById('s3');(function f(now){t0??=now;draw((now-t0)/1000%10.5);
+const r=big.getBoundingClientRect(),seen=sec.style.visibility!=='hidden'&&r.top<innerHeight&&r.bottom>0;
+if(!seen)t1=null;else{t1??=now;drawBig(4.2+((now-t1)/1000)%12)}requestAnimationFrame(f)})(performance.now())}
 })()</script>
 <script>(()=>{const box=document.getElementById('dz'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),sn=document.getElementById('sn'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TXT={en:'ASTRIXE · DESIGN · CODE · LAUNCH · YOUR BUSINESS, BUILT ONLINE · START A PROJECT · ',mn:'ASTRIXE · ДИЗАЙН · КОД · НЭЭЛТ · БИЗНЕСЭЭ ОНЛАЙНД ГАРГААРАЙ · ХҮСЭЛТ ИЛГЭЭХ · '};
@@ -840,33 +867,7 @@ if(f!==cur){cur&&cur.classList.remove('hv');f&&f.classList.add('hv');cur=f;const
 const ask=()=>{q||(q=requestAnimationFrame(hit))};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;ask()},{passive:true});
 addEventListener('scroll',()=>{ask();setTimeout(ask,450)},{passive:true});document.documentElement.addEventListener('mouseleave',()=>{x=-1;ask()})})()</script>
-<script>(()=>{/* how it works: dot words */
-const sec=document.getElementById('s3'),cv=sec.querySelector('.bg-e canvas'),g=cv.getContext('2d'),steps=document.getElementById('steps'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const WORDS={en:['IDEA','DESIGN','LIVE'],mn:['САНАА','ДИЗАЙН','LIVE']},off=document.createElement('canvas'),o=off.getContext('2d',{willReadFrequently:true});
-let W=0,H=0,on=false,raf=0,last=0,key='',sets=[],P=[],box,rad=3;
-const rnd=i=>{const v=Math.sin(i*127.1+31.7)*43758.5453;return v-Math.floor(v)};
-function layout(){const m=W<761;
-if(m)return{x:12,w:W-24,y:H-138,h:112};
-const top=steps.getBoundingClientRect().top-sec.getBoundingClientRect().top;
-return{x:W*.49,w:Math.min(W*.37,900),y:96,h:Math.max(120,top-150)}}
-function build(lang){box=layout();const bw=Math.round(box.w),bh=Math.round(box.h);off.width=bw;off.height=bh;
-const words=WORDS[lang],font=s=>'900 '+s+'px Inter,system-ui,sans-serif';o.font=font(100);
-const size=Math.min(bh*.9,100*bw/Math.max(...words.map(w=>o.measureText(w).width))),gap=Math.max(3.6,size/23);rad=gap*.34;
-sets=words.map(w=>{o.clearRect(0,0,bw,bh);o.font=font(size);o.textAlign='center';o.textBaseline='middle';o.fillText(w,bw/2,bh/2);
-const d=o.getImageData(0,0,bw,bh).data,p=[];for(let y=gap/2;y<bh;y+=gap)for(let x=gap/2;x<bw;x+=gap)if(d[((y|0)*bw+(x|0))*4+3]>128)p.push([x+box.x,y+box.y]);return p});
-const n=Math.max(...sets.map(s=>s.length));while(P.length<n){const i=P.length;P.push([box.x+rnd(i)*bw,box.y+rnd(i+9)*bh])}P.length=n}
-function glow(x,y,r,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,95,31,'+a+')');q.addColorStop(1,'rgba(255,95,31,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
-function draw(now){const t=now/1000,lang=document.documentElement.lang==='mn'?'mn':'en';
-if(Math.abs(cv.clientWidth-W)>1||Math.abs(cv.clientHeight-H)>1){const D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);key=''}
-const b=layout(),k=lang+W+'x'+H+':'+Math.round(b.h);if(k!==key){key=k;build(lang)}
-g.clearRect(0,0,W,H);
-glow(box.x+box.w/2,box.y+box.h/2,Math.max(220,box.w*.62),.14);glow(W*(.14+.04*Math.sin(t*.3)),H*1.02,Math.max(260,W*.3),.16);
-const w=sets[RM?2:Math.floor(t/3.2)%sets.length];if(!w.length)return;
-for(let i=0;i<P.length;i++){const p=P[i],q=w[Math.floor(i*w.length/P.length)],e=RM?1:.14+.1*rnd(i+3);p[0]+=(q[0]-p[0])*e;p[1]+=(q[1]-p[1])*e;
-g.fillStyle=i%5?'#FF5F1F':'#FFB08C';g.beginPath();g.arc(p[0]+(RM?0:Math.sin(t*3+i)*.9),p[1]+(RM?0:Math.cos(t*2+i)*.9),rad,0,7);g.fill()}}
-function loop(now){if(!on){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<33||sec.style.visibility==='hidden')return;last=now;draw(now)}
-if(document.fonts)document.fonts.load('900 100px Inter','IDEAСАНАА').then(()=>key='',()=>{});
-new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(sec)})()</script>
+
 
 <script>(()=>{const a=document.querySelector('.soc a[href^="mailto:"]');if(!a||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7));a.target='_blank';a.rel='noopener'})()</script>
