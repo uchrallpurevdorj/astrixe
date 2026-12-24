@@ -964,49 +964,57 @@ addEventListener('scroll',()=>{ask();setTimeout(ask,450)},{passive:true});docume
 
 <script>(()=>{const a=document.querySelector('.soc a[href^="mailto:"]');if(!a||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7));a.target='_blank';a.rel='noopener'})()</script>
-<style>/* visitor cursor: split ring */
+<style>/* visitor cursor: Astrixe orbit */
 html.vc,html.vc *{cursor:none!important}
 html.vc input:not([type=checkbox]):not([type=radio]),html.vc textarea{cursor:text!important}
-#vc,#vd{position:fixed;left:0;top:0;width:0;height:0;z-index:1000;pointer-events:none;mix-blend-mode:difference;color:#fff;opacity:0;transition:opacity .2s}
-#vl{position:fixed;left:0;top:0;width:0;height:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .2s}
-#vc.on,#vd.on,#vl.on{opacity:1}
-#vc svg{position:absolute;left:-32px;top:-32px;width:64px;height:64px;overflow:visible;transition:scale .35s cubic-bezier(.2,.8,.2,1)}
-#vc circle{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;transition:stroke-dasharray .35s}
-#vl span{position:absolute;color:#141414;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff;left:0;top:42px;translate:-50% 0;font:500 9px/1 ui-monospace,"DM Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:top .35s}
-#vd i{position:absolute;left:0;top:-5px;width:1.5px;height:10px;background:#fff;scale:1 var(--h,.5);transition:scale .25s}
-#vc.go svg{scale:1.32}
-#vc.go circle{stroke-dasharray:50 0}
-#vl.go span{top:52px}
-#vc.down svg{scale:.8}
-#vd.move i{animation:veq .5s ease-in-out infinite alternate}
-#vd.move i:nth-child(2){animation-delay:-.3s}#vd.move i:nth-child(3){animation-delay:-.15s}#vd.move i:nth-child(4){animation-delay:-.4s}
-@keyframes veq{from{scale:1 .3}to{scale:1 1}}
+#vc,#vd{position:fixed;left:0;top:0;width:0;height:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .2s}
+#vc.on,#vd.on{opacity:1}
+#vc>*,#vd>*{position:absolute;left:0;top:0;translate:-50% -50%}
+#vd svg{display:block;width:22px;height:21px;transition:scale .3s cubic-bezier(.3,1.6,.5,1),rotate .25s ease-out;filter:drop-shadow(0 2px 4px rgba(160,60,10,.35))}
+#vc .orb{width:96px;height:96px;transition:scale .4s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+#vc .orb g{transform-origin:0 0;animation:vspin 11s linear infinite}
+#vc .orb text{font:800 9px Inter,sans-serif;letter-spacing:.06em;fill:#141414;stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+#vc .com{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 25%,rgba(255,95,31,.15) 40%,#FF5F1F 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:vspin 1.6s linear infinite;transition:opacity .2s}
+#vc .hal{width:52px;height:52px;border-radius:50%;border:1.5px solid #FF5F1F;background:rgba(255,95,31,.14);box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 8px 22px -6px rgba(255,95,31,.6);scale:0;transition:scale .35s cubic-bezier(.3,1.5,.5,1)}
+#vc .big{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FF8A55,#FF5F1F 62%);box-shadow:0 0 0 4px rgba(255,255,255,.9),0 18px 40px -10px rgba(160,60,10,.55);color:#fff;font:700 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:grid;place-content:center;text-align:center;gap:5px;scale:0;transition:scale .4s cubic-bezier(.3,1.4,.5,1)}
+#vc .big b{font-size:22px;font-weight:500}
+#vc .pop{width:52px;height:52px;border-radius:50%;border:2px solid #FF5F1F;opacity:0}
+#vc .pop.go{animation:vpop .5s ease-out}
+#vc.link .orb,#vc.work .orb{scale:.4;opacity:0}
+#vc.link .com,#vc.work .com{opacity:0}
+#vc.link .hal{scale:1}#vc.work .big{scale:1}
+#vc.down .hal{scale:.75}#vc.down .big{scale:.9}#vc.down .orb{scale:.8}
+#vd.link svg{scale:.85;rotate:90deg!important}#vd.work svg{scale:0}
+@keyframes vspin{to{rotate:360deg}}
+@keyframes vpop{from{opacity:1;scale:.5}to{opacity:0;scale:1.9}}
+@media(prefers-reduced-motion:reduce){#vc .orb g,#vc .com,#vc .pop.go{animation:none}}
 </style>
 <script>
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  const H=document.documentElement,mk=(id,html)=>{const d=document.createElement('div');d.id=id;d.setAttribute('aria-hidden','true');d.innerHTML=html;document.body.appendChild(d);return d};
- const c=mk('vc','<svg viewBox="-32 -32 64 64"><circle r="31.3" pathLength="100" stroke-dasharray="47 3" transform="rotate(-84.6)"/></svg>'),l=mk('vl','<span></span>');
- const d=mk('vd',[-4.5,-1.8,.9,3.6].map((x,i)=>`<i style="margin-left:${x}px;--h:${[.5,.8,1,.6][i]}"></i>`).join(''));
- const cap=l.querySelector('span'),ease=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.22;
- let x=0,y=0,rx=0,ry=0,raf=0,still=0,dirty=true;
+ const c=mk('vc','<svg class="orb" viewBox="-48 -48 96 96"><defs><path id="vp" d="M0-29a29 29 0 1 1-.01 0"/></defs><g><text><textPath href="#vp" textLength="180"></textPath></text></g></svg><div class="com"></div><div class="hal"></div><div class="big"><b>\u2197</b><span></span></div><div class="pop"></div>');
+ const d=mk('vd','<svg viewBox="-8 -8 177 168"><path fill="#FF5F1F" stroke="#fff" stroke-width="12" paint-order="stroke" stroke-linejoin="round" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" stroke="#fff" stroke-width="12" paint-order="stroke" stroke-linejoin="round" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg>');
+ const tp=c.querySelector('textPath'),lab=c.querySelector('.big span'),pop=c.querySelector('.pop'),star=d.firstChild,ease=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.2;
+ let x=0,y=0,rx=0,ry=0,raf=0,dirty=true,tilt=0;
  const read=()=>{const t=document.elementFromPoint(x,y),mn=H.lang==='mn';
   const field=t&&t.closest('input:not([type=checkbox]):not([type=radio]),textarea');
   const a=t&&t.closest('a,button,label,select,[role=button]:not(canvas)');
-  const work=a&&a.closest('.bento');
-  c.classList.toggle('on',!field);d.classList.toggle('on',!field);c.classList.toggle('go',!!a);l.classList.toggle('on',!field);l.classList.toggle('go',!!a);
-  const txt=work?(mn?'Сайт үзэх':'Open site'):a?(mn?'Дарах':'Click'):(mn?'Гүйлгэх':'Scroll');if(cap.textContent!==txt)cap.textContent=txt};
+  const work=!!(a&&a.closest('.bento'));
+  for(const e of [c,d]){e.classList.toggle('on',!field);e.classList.toggle('link',!!a&&!work);e.classList.toggle('work',work)}
+  const ring=mn?'ASTRIXE \u2022 ВЭБСАЙТ \u2022 ':'ASTRIXE \u2022 WEBSITES \u2022 ';if(tp.textContent!==ring)tp.textContent=ring;
+  const l=mn?'Үзэх':'View';if(lab.textContent!==l)lab.textContent=l};
  const frame=()=>{raf=0;if(!H.classList.contains('vc'))return;
   if(dirty){dirty=false;read()}
-  rx+=(x-rx)*ease;ry+=(y-ry)*ease;
-  c.style.transform=l.style.transform=`translate(${rx}px,${ry}px)`;d.style.transform=`translate(${x}px,${y}px)`;
-  if(Math.abs(x-rx)+Math.abs(y-ry)>.3)raf=requestAnimationFrame(frame)};
+  const vx=(x-rx)*ease,vy=(y-ry)*ease;rx+=vx;ry+=vy;tilt+=(Math.max(-35,Math.min(35,vx*2.2))-tilt)*.2;
+  c.style.transform=`translate(${rx}px,${ry}px)`;d.style.transform=`translate(${x}px,${y}px)`;star.style.rotate=tilt.toFixed(1)+'deg';
+  if(Math.abs(x-rx)+Math.abs(y-ry)>.3||Math.abs(tilt)>.3)raf=requestAnimationFrame(frame)};
  const ask=()=>{dirty=true;if(!raf)raf=requestAnimationFrame(frame)};
- const off=()=>{H.classList.remove('vc');c.classList.remove('on');d.classList.remove('on');l.classList.remove('on')};
+ const off=()=>{H.classList.remove('vc');c.classList.remove('on');d.classList.remove('on')};
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return off();x=e.clientX;y=e.clientY;
-  if(!H.classList.contains('vc')){rx=x;ry=y;H.classList.add('vc')}
-  d.classList.add('move');clearTimeout(still);still=setTimeout(()=>d.classList.remove('move'),180);ask()},{passive:true});
+  if(!H.classList.contains('vc')){rx=x;ry=y;H.classList.add('vc')}ask()},{passive:true});
  addEventListener('scroll',()=>{if(H.classList.contains('vc'))ask()},{passive:true,capture:true});
- addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>{c.classList.remove('down');ask()});
+ addEventListener('pointerdown',()=>{c.classList.add('down');pop.classList.remove('go');void pop.offsetWidth;pop.classList.add('go')});
+ addEventListener('pointerup',()=>{c.classList.remove('down');ask()});
  H.addEventListener('mouseleave',off);addEventListener('blur',off);
 }
 </script>
