@@ -295,6 +295,30 @@ body.contact #island>span.p:last-child{color:#FF5F1F}body.contact #navwrap.dk #i
 /* intro */
 #intro{position:fixed;inset:0;z-index:100;background:#fff}#intro canvas{display:block;width:100%;height:100%;touch-action:manipulation;outline:0}
 html.intro,html.intro body{overflow:hidden}
+/* backgrounds */
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size;z-index:0}.bg *{position:absolute}
+.sec{overflow:hidden}.sec>.wc{position:relative;z-index:1}
+.bg-b .dot{inset:-30px 0 0 -30px;background:radial-gradient(#d2d2d2 1.3px,transparent 1.8px) 0 0/28px 28px;animation:bgm 4s linear infinite}
+@keyframes bgm{to{transform:translate(28px,28px)}}
+.bg-b .gl{width:46vmax;height:36vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,95,31,.22),transparent);animation:bgg 9s ease-in-out infinite alternate}
+@keyframes bgg{to{transform:translate(8vmax,4vmax) scale(1.2)}}
+.bg-b .sel{border:1.5px solid rgba(255,95,31,.6);animation:bgs 7s ease-in-out infinite alternate}
+.bg-b .sel:before,.bg-b .sel:after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid #FF5F1F;left:-5px;top:-5px}.bg-b .sel:after{left:auto;top:auto;right:-5px;bottom:-5px}
+@keyframes bgs{to{transform:translate(26px,-18px) scale(1.12)}}
+.bg-b .cr{font:600 12px Inter,sans-serif;color:#fff;background:#FF5F1F;border-radius:12px;padding:3px 10px;animation:bgc 8s ease-in-out infinite alternate}
+.bg-b .cr:before{content:"";position:absolute;left:-10px;top:-12px;border-left:11px solid #FF5F1F;border-bottom:8px solid transparent;border-top:2px solid transparent;transform:rotate(45deg)}
+.bg-b .cr.k{background:#141414}.bg-b .cr.k:before{border-left-color:#141414}
+@keyframes bgc{50%{transform:translate(70px,-34px)}to{transform:translate(-30px,40px)}}
+#bg1{z-index:3;-webkit-mask-image:linear-gradient(90deg,#000 34%,transparent 52%);mask-image:linear-gradient(90deg,#000 34%,transparent 52%)}
+.bg-h .mq{left:0;white-space:nowrap;font:900 clamp(90px,13vw,240px)/1 Inter,sans-serif;letter-spacing:-.03em;animation:bgq 40s linear infinite}
+@keyframes bgq{to{transform:translateX(-50%)}}
+.bg-h .m1{top:5%;color:#F2F2F2}.bg-h .m2{top:42%;color:transparent;-webkit-text-stroke:1.5px rgba(255,95,31,.32);animation-duration:55s;animation-direction:reverse}.bg-h .m3{bottom:2%;color:#FFEBE0;animation-duration:48s}
+.bg-e svg{inset:0;width:100%;height:100%;fill:none;stroke-linecap:round}.bg-e path{stroke-dasharray:420 600;animation:bge 12s linear infinite}
+@keyframes bge{from{stroke-dashoffset:1020}to{stroke-dashoffset:0}}
+@media(max-width:860px){#bg1{-webkit-mask-image:linear-gradient(#000 40%,transparent 55%);mask-image:linear-gradient(#000 40%,transparent 55%)}.bg-b .cr{display:none}}
+@media(max-width:860px){.bg-b .sel{display:none}}
+@media(prefers-reduced-motion:reduce){.bg *{animation:none!important}}
+#ct{position:relative;overflow:hidden}.ctw{position:relative;z-index:1}
 </style></head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
@@ -313,9 +337,10 @@ html.intro,html.intro body{overflow:hidden}
 </div></div></div>
 <nav id="sn" aria-label="Sections"><a class="on" data-l="What we do"><i></i></a><a data-l="What you get"><i></i></a><a data-l="How it works"><i></i></a><a data-l="What we built"><i></i></a><a data-l="Ready?"><i></i></a></nav>
 <div id="fade"></div>
+<div class="bg bg-b" id="bg1" aria-hidden="true"><i class="dot"></i><i class="gl" style="left:-12vmax;top:-12vmax"></i><i class="gl" style="right:-14vmax;bottom:-14vmax;animation-delay:-4s"></i><i class="sel" style="left:3%;top:14%;width:110px;height:64px"></i><i class="sel" style="left:8%;bottom:9%;width:170px;height:54px;animation-delay:-3s"></i><i class="sel" style="right:4%;bottom:12%;width:84px;height:84px;border-radius:50%;animation-delay:-5s"></i><span class="cr" style="left:30%;top:76%">Uchral</span><span class="cr k" style="left:36%;top:14%;animation-delay:-5s">IVE</span></div>
 <div id="hero"><div class="k">What do we do?</div><h1>Your business, built online.</h1><p>Astrixe designs, codes and launches websites for small businesses. You bring the idea. We take it live.</p><div class="a"><button>Start a project</button><a href="#">See how it works</a></div></div>
 </section>
-<section class="sec" id="s2"><div class="wc">
+<section class="sec" id="s2"><div class="bg bg-h" id="bg2" aria-hidden="true"><div class="mq m1">DESIGN · CODE · LAUNCH · DESIGN · CODE · LAUNCH · DESIGN · CODE · LAUNCH · DESIGN · CODE · LAUNCH · DESIGN · CODE · LAUNCH · DESIGN · CODE · LAUNCH · </div><div class="mq m2">ASTRIXE · ASTRIXE · ASTRIXE · ASTRIXE · ASTRIXE · ASTRIXE · </div><div class="mq m3">WEBSITES · WEBSITES · WEBSITES · WEBSITES · WEBSITES · WEBSITES · </div></div><div class="wc">
  <div class="eye rv">What do you get?</div>
  <h2 class="rv" style="--d:.05s">Three things. One team.</h2>
  <div class="g3">
@@ -328,7 +353,7 @@ html.intro,html.intro body{overflow:hidden}
  <a class="lk rv" href="#" style="--d:.35s">Choose your option <span>&rarr;</span></a>
 </div></section>
 
-<section class="sec alt" id="s3"><div class="wc">
+<section class="sec alt" id="s3"><div class="bg bg-e" aria-hidden="true"><svg viewBox="0 0 160 80" preserveAspectRatio="none"><path d="M-10 74C30 64 60 80 100 74S142 70 150 48 162 10 175 6" stroke="#FF5F1F" stroke-width="2.6" opacity=".55"/><path d="M-10 26C20 2 55 16 90 9S140 26 175 40" stroke="#FFB48F" stroke-width="4.5" opacity=".35" style="animation-delay:-4s"/><path d="M-10 68C40 82 70 68 105 75S145 56 175 62" stroke="#141414" stroke-width=".25" opacity=".22" style="animation-delay:-8s"/></svg></div><div class="wc">
  <div class="eye rv">How does it work?</div>
  <h2 class="rv" style="--d:.05s">From idea to live.</h2>
  <div class="steps" id="steps"><div class="line"><i id="lf"></i></div>
@@ -339,7 +364,7 @@ html.intro,html.intro body{overflow:hidden}
  </div>
 </div></section>
 
-<section class="sec" id="s4"><div class="wc">
+<section class="sec" id="s4"><div class="bg bg-b" id="bg4" aria-hidden="true"><i class="dot"></i><i class="gl" style="left:-12vmax;top:-12vmax"></i><i class="gl" style="right:-14vmax;bottom:-14vmax;animation-delay:-4s"></i><i class="sel" style="left:3%;top:14%;width:110px;height:64px"></i><i class="sel" style="left:8%;bottom:9%;width:170px;height:54px;animation-delay:-3s"></i><i class="sel" style="right:4%;bottom:12%;width:84px;height:84px;border-radius:50%;animation-delay:-5s"></i><span class="cr" style="left:7%;top:30%">Uchral</span><span class="cr k" style="left:91%;top:80%;animation-delay:-5s">IVE</span></div><div class="wc">
  <div class="eye rv">What have we built?</div>
  <h2 class="rv" style="--d:.05s">See it before you trust it.</h2>
  <p class="lead rv" style="--d:.1s">Concept projects we designed and built for three kinds of local business. Real client work will appear here as we finish it.</p>
@@ -352,7 +377,7 @@ html.intro,html.intro body{overflow:hidden}
 </div></section>
 
 </div></div>
-<main id="ct" aria-label="Contact">
+<main id="ct" aria-label="Contact"><div class="bg bg-b" id="bgc" aria-hidden="true"><i class="dot"></i><i class="gl" style="left:-12vmax;top:-12vmax"></i><i class="gl" style="right:-14vmax;bottom:-14vmax;animation-delay:-4s"></i><i class="sel" style="left:3%;top:14%;width:110px;height:64px"></i><i class="sel" style="left:8%;bottom:9%;width:170px;height:54px;animation-delay:-3s"></i><i class="sel" style="right:4%;bottom:12%;width:84px;height:84px;border-radius:50%;animation-delay:-5s"></i><span class="cr" style="left:8%;top:74%">Uchral</span><span class="cr k" style="left:86%;top:18%;animation-delay:-5s">IVE</span></div>
 <div class="ctw">
  <header class="cth"><div class="eye">Contact</div><h2>Start a project</h2><p>Tell us about your business. This is a request, not an order. Nothing is charged.</p></header>
  <div class="ctb">
@@ -467,7 +492,7 @@ if(D){
  const seq=$('seq'),stage=$('stage'),wrap=$('wrap');stage.appendChild(wrap);
  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(P,a,b)=>clamp((P-a)/(b-a)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
  const q=(s,r=document)=>r.querySelector(s),qa=(s,r=document)=>[...r.querySelectorAll(s)];
- const s1=$('s1'),s2=$('s2'),s3=$('s3'),s4=$('s4'),cam=$('cam'),glow=$('glow'),hero=$('hero'),fade=$('fade');
+ const s1=$('s1'),s2=$('s2'),s3=$('s3'),s4=$('s4'),cam=$('cam'),glow=$('glow'),hero=$('hero'),fade=$('fade'),bg1=$('bg1'),bg2=$('bg2'),bg4=$('bg4');
  const head2=[q('.eye',s2),q('h2',s2)],cards=qa('.sc',s2),lk=q('.lk',s2),slot=q('.v-design',s2);
  const eyeP=q('.eye',s3),h2P=q('h2',s3),steps=qa('.st',s3),lf=$('lf');
  const eyeS=q('.eye',s4),h2S=q('h2',s4),leadS=q('.lead',s4),cps=qa('.bc',s4);
@@ -494,7 +519,7 @@ if(D){
   if(!M.w0)return;
   // hero zooms out into the Design card
   const h=1-seg(P,.02,.10);
-  hero.style.opacity=h;hero.style.transform=`translateY(-50%) translateX(${-50*(1-h)}px)`;fade.style.opacity=h;
+  hero.style.opacity=h;bg1.style.opacity=h;hero.style.transform=`translateY(-50%) translateX(${-50*(1-h)}px)`;fade.style.opacity=h;
   s1.style.visibility=P>.42?'hidden':'visible';
   const t=ease(seg(P,.04,.23)),fo=1-seg(P,.37,.42);
   wrap.style.transform=`translate(${lerp(M.x0,M.x1,t)-M.x0}px,${lerp(M.y0,M.y1,t)-M.y0}px) scale(${lerp(1,M.w1/M.w0,t)})`;
@@ -507,7 +532,7 @@ if(D){
   [1,2].forEach(i=>{const o=seg(P,.23+.03*(i-1),.29+.03*(i-1));
    cards[i].style.opacity=o*(i===1?fo:1);cards[i].style.transform=`translateX(${(1-ease(o))*90}px)`});
   [...cards[2].children].forEach(x=>x.style.opacity=1-seg(P,.37,.41));
-  lk.style.opacity=seg(P,.30,.33)*fo;
+  lk.style.opacity=seg(P,.30,.33)*fo;bg2.style.opacity=seg(P,.17,.25)*fo;
   // the Launch card grows into Process
   const e=ease(seg(P,.40,.51)),po=P>=.40&&P<.815?1:0,m=1-e;
   s3.style.opacity=po;s3.style.visibility=po?'visible':'hidden';
@@ -519,7 +544,7 @@ if(D){
   // Process text is deleted, Showcase text is typed in the same place
   const k1=1-seg(P,.74,.81);pT.forEach(x=>type(x,k1));
   const so=P>=.815?1:0;s4.style.opacity=so;s4.style.visibility=so?'visible':'hidden';
-  const k2=seg(P,.815,.90);sT.forEach(x=>{x.style.opacity=so;type(x,k2)});
+  const k2=seg(P,.815,.90);bg4.style.opacity=k2;sT.forEach(x=>{x.style.opacity=so;type(x,k2)});
   cps.forEach((c,j)=>{const o=ease(seg(P,.83+.025*j,.89+.025*j));c.style.opacity=o;c.style.transform=`translateY(${(1-o)*40}px)`;c.style.clipPath='none'});
   const idx=P<.12?0:P<.44?1:P<.815?2:3;setSn(r.bottom<innerHeight*.6?4:idx)}
  let dirty=1;addEventListener('scroll',()=>dirty=1,{passive:true});
