@@ -382,6 +382,13 @@ h1,h2,.sec p,.cth p{text-wrap:balance}
 #s3{background:linear-gradient(180deg,#fff 0%,#FAFAFA 45%,#FFF1EA 100%)!important}
 .bg-e .grid{inset:0;background:linear-gradient(rgba(20,20,20,.055) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(20,20,20,.055) 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:radial-gradient(90% 75% at 75% 20%,#000,transparent 75%);mask-image:radial-gradient(90% 75% at 75% 20%,#000,transparent 75%)}
 .bg-e canvas{left:0;top:0;width:100%;height:100%}
+/* footer social */
+.soc{position:absolute;left:4px;top:50%;transform:translateY(-50%);display:flex;gap:10px}
+.fl .soc a{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;background:#141414;border:1px solid #3a3a3a;color:#fff;transition:background .25s,border-color .25s,transform .25s}
+.fl .soc a:hover{background:#FF5F1F;border-color:#FF5F1F;color:#fff;transform:translateY(-3px)}
+.soc svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1000px){.soc{position:static;transform:none;width:100%;justify-content:center}}
+@media(max-width:760px){#s5 .fl .soc{grid-column:1/-1;margin:6px 0 2px}#s5 .fl .soc a{padding:0}}
 </style></head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
@@ -463,7 +470,7 @@ h1,h2,.sec p,.cth p{text-wrap:balance}
 <footer id="s5">
 <button class="fcta">Start a project</button>
 <div class="big"><svg id="big" role="img" aria-label="Astrixe" viewBox="0 0 433 107"><text x="0" y="0">astrixe</text></svg></div>
-<nav class="fl"><a data-go="0">What we do</a><a data-go="1">What you get</a><a data-go="2">How it works</a><a data-go="3">What we built</a><a class="gotop">Back to top</a><span>&copy; 2026 Astrixe</span></nav>
+<nav class="fl"><a data-go="0">What we do</a><a data-go="1">What you get</a><a data-go="2">How it works</a><a data-go="3">What we built</a><a class="gotop">Back to top</a><div class="soc"><a href="mailto:astrixe.studio@gmail.com" aria-label="Email astrixe.studio@gmail.com" title="astrixe.studio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg></a></div><span>&copy; 2026 Astrixe</span></nav>
 </footer>
 
 <script>
