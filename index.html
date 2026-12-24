@@ -319,6 +319,10 @@ html.intro,html.intro body{overflow:hidden}
 @media(max-width:860px){.bg-b .sel{display:none}}
 @media(prefers-reduced-motion:reduce){.bg *{animation:none!important}}
 #ct{position:relative;overflow:hidden}.ctw{position:relative;z-index:1}
+/* text dissolve into footer */
+#dz{height:66vh;min-height:360px;background:#fff;position:relative}#dz canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% + 1px);display:block}
+#bg4,#bgc{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#sn.gone{opacity:0!important;pointer-events:none}
 </style></head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
 <div id="navwrap"><i class="nb a"></i><i class="nb b"></i><i class="nb c"></i><div id="island"><div class="lsw" id="lsw" role="group" aria-label="Language"><i></i><button type="button" class="on" aria-pressed="true">EN</button><button type="button" aria-pressed="false">MN</button></div><span class="lo"><svg width="30" height="28" viewBox="-1 -1 163 152"><path fill="#FF5F1F" d="M47.5338 103.996L0 102.347L99.7914 55.0521L47.4216 150L47.5338 103.996Z"/><path fill="#FF5F1F" d="M113.437 46.0042L160.973 47.5815L61.2535 95.0273L113.479 0L113.437 46.0042Z"/></svg></span><span class="p">Contact</span></div></div>
@@ -396,6 +400,7 @@ html.intro,html.intro body{overflow:hidden}
  </div>
 </div>
 </main>
+<div id="dz" aria-hidden="true"><canvas></canvas></div>
 <footer id="s5">
 <button class="fcta">Start a project</button>
 <div class="big"><svg id="big" role="img" aria-label="Astrixe" viewBox="0 0 433 107"><text x="0" y="0">astrixe</text></svg></div>
@@ -729,4 +734,26 @@ const v=t>7.1;live.style.opacity=v?1:0;live.style.transform=v?'none':'scale(.5)'
 const r=((t-7.5)%1.2)/1.2;ring.style.opacity=t>7.5?1-r:0;ring.style.transform='scale('+(1+(t>7.5?r:0))+')'}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(9.9);else{let t0;(function f(now){t0??=now;draw((now-t0)/1000%10.5);requestAnimationFrame(f)})(performance.now())}
 })()</script>
+<script>(()=>{const box=document.getElementById('dz'),cv=box.querySelector('canvas'),g=cv.getContext('2d'),sn=document.getElementById('sn'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TXT={en:'ASTRIXE · DESIGN · CODE · LAUNCH · YOUR BUSINESS, BUILT ONLINE · START A PROJECT · ',mn:'ASTRIXE · ДИЗАЙН · КОД · НЭЭЛТ · БИЗНЕСЭЭ ОНЛАЙНД ГАРГААРАЙ · ХҮСЭЛТ ИЛГЭЭХ · '};
+let W=0,H=0,cw,ch,cols,rows,on=false,raf=0,last=0;
+const hash=(a,b,c)=>{const v=Math.sin(a*127.1+b*311.7+(c||0)*74.7)*43758.5453;return v-Math.floor(v)};
+function size(){const D=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight+1;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);cw=W<700?9:12;ch=W<700?15:19;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch)}
+function draw(now){const t=RM?0:now/1000,r=box.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.35))),S=TXT[document.documentElement.lang]||TXT.en;
+g.clearRect(0,0,W,H);g.font='700 '+(ch-7)+'px ui-monospace,Menlo,Consolas,monospace';g.textAlign='center';g.textBaseline='middle';
+const base=Math.min(H*.86,H*(1.04-p*1.12))/ch;
+for(let x=0;x<cols;x++){
+const f=base+Math.sin(x*.09+t*.7)*2.2+Math.sin(x*.031-t*.4)*3.4+(hash(x,1)-.5)*3,full=Math.max(0,Math.ceil(f+6));
+if(full<rows){g.fillStyle='#141414';g.fillRect(x*cw,full*ch,cw+1,H-full*ch)}
+for(let y=Math.max(0,Math.floor(f-9));y<rows;y++){
+const d=y-f,k=hash(x,y),tick=Math.floor(t*3+k*9),n=hash(x,y,tick),c=n<.06?'<>/{}#01'[Math.floor(hash(y,x,tick)*8)]:S[(x+y*29)%S.length];
+let col=null;
+if(d<0){if(k<(1+d/9)*.3)col=n<.05?'#FF5F1F':'rgba(20,20,20,'+(.25+(1+d/9)*.45)+')'}
+else if(d<6){if(k<(d+1)/7){g.fillStyle=n<.04?'#FF5F1F':'#141414';g.fillRect(x*cw,y*ch,cw+1,ch+1);col=k<.22?'#fff':'rgba(255,255,255,.35)'}else col=n<.05?'#FF5F1F':'#141414'}
+else col=n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+Math.max(.03,.16-(d-6)*.01)+')';
+if(col&&c!==' '){g.fillStyle=col;g.fillText(c,x*cw+cw/2,y*ch+ch/2)}}}}
+function loop(now){if(!on){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<50)return;last=now;draw(now)}
+function side(){sn&&sn.classList.toggle('gone',box.getBoundingClientRect().top<innerHeight*.75)}
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf){size();raf=requestAnimationFrame(loop)}},{rootMargin:'100px'}).observe(box);
+addEventListener('scroll',side,{passive:true});addEventListener('resize',()=>{size();draw(performance.now());side()});size()})()</script>
 </body></html>
