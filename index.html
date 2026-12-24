@@ -964,34 +964,49 @@ addEventListener('scroll',()=>{ask();setTimeout(ask,450)},{passive:true});docume
 
 <script>(()=>{const a=document.querySelector('.soc a[href^="mailto:"]');if(!a||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(a.getAttribute('href').slice(7));a.target='_blank';a.rel='noopener'})()</script>
-<style>/* visitor cursor */
+<style>/* visitor cursor: split ring */
 html.vc,html.vc *{cursor:none!important}
 html.vc input:not([type=checkbox]):not([type=radio]),html.vc textarea{cursor:text!important}
-#vc{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .15s}
-#vc.on{opacity:1}
-#vc svg{display:block;position:absolute;left:-1px;top:-1px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));transform-origin:1px 1px;transition:transform .18s}
-#vc em{position:absolute;left:15px;top:19px;font:600 11px/1 Inter,sans-serif;font-style:normal;color:#fff;background:#FF5F1F;border:1.5px solid #fff;padding:4px 8px 5px;border-radius:11px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:transform .18s,background .18s;transform-origin:left top}
-#vc.go svg{transform:scale(1.25)}
-#vc.go em{background:#141414;transform:scale(1.12)}
-#vc.down svg{transform:scale(.85)}
+#vc,#vd{position:fixed;left:0;top:0;width:0;height:0;z-index:1000;pointer-events:none;mix-blend-mode:difference;color:#fff;opacity:0;transition:opacity .2s}
+#vl{position:fixed;left:0;top:0;width:0;height:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .2s}
+#vc.on,#vd.on,#vl.on{opacity:1}
+#vc svg{position:absolute;left:-32px;top:-32px;width:64px;height:64px;overflow:visible;transition:scale .35s cubic-bezier(.2,.8,.2,1)}
+#vc circle{fill:none;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;transition:stroke-dasharray .35s}
+#vl span{position:absolute;color:#141414;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff;left:0;top:42px;translate:-50% 0;font:500 9px/1 ui-monospace,"DM Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:top .35s}
+#vd i{position:absolute;left:0;top:-5px;width:1.5px;height:10px;background:#fff;scale:1 var(--h,.5);transition:scale .25s}
+#vc.go svg{scale:1.32}
+#vc.go circle{stroke-dasharray:50 0}
+#vl.go span{top:52px}
+#vc.down svg{scale:.8}
+#vd.move i{animation:veq .5s ease-in-out infinite alternate}
+#vd.move i:nth-child(2){animation-delay:-.3s}#vd.move i:nth-child(3){animation-delay:-.15s}#vd.move i:nth-child(4){animation-delay:-.4s}
+@keyframes veq{from{scale:1 .3}to{scale:1 1}}
 </style>
 <script>
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
- const H=document.documentElement,c=document.createElement('div');c.id='vc';c.setAttribute('aria-hidden','true');
- c.innerHTML='<svg width="22" height="25" viewBox="0 0 18 20"><path d="M1 1 L1 15 L5 11.5 L8 18 L10.6 16.8 L7.7 10.4 L13 10 Z" fill="#FF5F1F" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em></em>';
- document.body.appendChild(c);const em=c.querySelector('em');let x=0,y=0,q=0;
- const paint=()=>{q=0;c.style.transform=`translate(${x}px,${y}px)`;
-  const t=document.elementFromPoint(x,y),mn=H.lang==='mn';
+ const H=document.documentElement,mk=(id,html)=>{const d=document.createElement('div');d.id=id;d.setAttribute('aria-hidden','true');d.innerHTML=html;document.body.appendChild(d);return d};
+ const c=mk('vc','<svg viewBox="-32 -32 64 64"><circle r="31.3" pathLength="100" stroke-dasharray="47 3" transform="rotate(-84.6)"/></svg>'),l=mk('vl','<span></span>');
+ const d=mk('vd',[-4.5,-1.8,.9,3.6].map((x,i)=>`<i style="margin-left:${x}px;--h:${[.5,.8,1,.6][i]}"></i>`).join(''));
+ const cap=l.querySelector('span'),ease=matchMedia('(prefers-reduced-motion:reduce)').matches?1:.22;
+ let x=0,y=0,rx=0,ry=0,raf=0,still=0,dirty=true;
+ const read=()=>{const t=document.elementFromPoint(x,y),mn=H.lang==='mn';
   const field=t&&t.closest('input:not([type=checkbox]):not([type=radio]),textarea');
   const a=t&&t.closest('a,button,label,select,[role=button]:not(canvas)');
-  const out=a&&a.tagName==='A'&&a.target==='_blank'&&a.closest('.bento');
-  c.classList.toggle('on',!field);c.classList.toggle('go',!!a);
-  const txt=out?(mn?'Нээх ↗':'Open ↗'):(mn?'Та':'You');if(em.textContent!==txt)em.textContent=txt};
- const ask=()=>{if(!q)q=requestAnimationFrame(paint)};
- const off=()=>{H.classList.remove('vc');c.classList.remove('on')};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return off();x=e.clientX;y=e.clientY;H.classList.add('vc');ask()},{passive:true});
+  const work=a&&a.closest('.bento');
+  c.classList.toggle('on',!field);d.classList.toggle('on',!field);c.classList.toggle('go',!!a);l.classList.toggle('on',!field);l.classList.toggle('go',!!a);
+  const txt=work?(mn?'Сайт үзэх':'Open site'):a?(mn?'Дарах':'Click'):(mn?'Гүйлгэх':'Scroll');if(cap.textContent!==txt)cap.textContent=txt};
+ const frame=()=>{raf=0;if(!H.classList.contains('vc'))return;
+  if(dirty){dirty=false;read()}
+  rx+=(x-rx)*ease;ry+=(y-ry)*ease;
+  c.style.transform=l.style.transform=`translate(${rx}px,${ry}px)`;d.style.transform=`translate(${x}px,${y}px)`;
+  if(Math.abs(x-rx)+Math.abs(y-ry)>.3)raf=requestAnimationFrame(frame)};
+ const ask=()=>{dirty=true;if(!raf)raf=requestAnimationFrame(frame)};
+ const off=()=>{H.classList.remove('vc');c.classList.remove('on');d.classList.remove('on');l.classList.remove('on')};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return off();x=e.clientX;y=e.clientY;
+  if(!H.classList.contains('vc')){rx=x;ry=y;H.classList.add('vc')}
+  d.classList.add('move');clearTimeout(still);still=setTimeout(()=>d.classList.remove('move'),180);ask()},{passive:true});
  addEventListener('scroll',()=>{if(H.classList.contains('vc'))ask()},{passive:true,capture:true});
- addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>{c.classList.remove('down');if(H.classList.contains('vc'))ask()});
+ addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>{c.classList.remove('down');ask()});
  H.addEventListener('mouseleave',off);addEventListener('blur',off);
 }
 </script>
