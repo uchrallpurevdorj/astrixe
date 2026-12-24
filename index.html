@@ -873,11 +873,11 @@ window.drawDesign=(()=>{const v=document.querySelector('.v-design'),q=c=>v.query
    els[n].style.clipPath=k>=1?'none':`inset(0 ${(1-k)*100}% ${(1-k)*100}% 0)`;els[n].style.opacity=k>0?1:0;
    if(t>=s){const P=n?R[n-1]:null,px=P?P[0]+P[2]:48,py=P?P[1]+P[3]:50;
     ax=go<1?mix(px,x,go):x+w*k;ay=go<1?mix(py,y,go):y+h*k;box=go<1?null:[x,y,w*k,h*k]}});
-  const away=ez(cl((t-3.6)/.5));if(away>0){ax=mix(ax,50,away);ay=mix(ay,46,away);box=null}
+  const away=ez(cl((t-3.6)/.5));if(away>0){ax=mix(ax,52,away);ay=mix(ay,30,away);box=null}
   put(a,ax,ay);a.style.opacity=1-cl((t-4.1)/.3);
   sel.style.display=box?'block':'none';if(box){put(sel,box[0],box[1]);sel.style.width=box[2]+'cqw';sel.style.height=box[3]+'cqw'}
   const g=ez(cl((t-3.8)/.7)),yes=t>4.75,mn=document.documentElement.lang==='mn';
-  put(u,mix(70,84,g),mix(62,50.5,g));u.style.opacity=cl((t-3.8)/.2);
+  put(u,mix(70,89,g),mix(62,51.5,g));u.style.opacity=cl((t-3.8)/.2);
   ok.style.opacity=cl((t-3.5)/.3);ok.style.scale=t>4.6&&t<4.85?.9:1;ok.classList.toggle('yes',yes);
   const txt=yes?(mn?'\u2713 Батлагдсан':'\u2713 Approved'):(mn?'Батлах':'Approve');if(ok.textContent!==txt)ok.textContent=txt;
   const you=mn?'Та':'You',em=u.querySelector('em');if(em.textContent!==you)em.textContent=you}})();
