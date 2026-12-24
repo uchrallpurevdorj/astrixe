@@ -322,6 +322,7 @@ html.intro,html.intro body{overflow:hidden}
 /* text dissolve into footer */
 #dz{height:66vh;min-height:360px;background:#fff;position:relative}#dz canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% + 1px);display:block}
 #bg4,#bgc{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#s5{isolation:isolate}#s5>canvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #sn.gone{opacity:0!important;pointer-events:none}
 </style></head><body>
 <div id="intro"><canvas role="button" tabindex="0" aria-label="Astrixe intro. Press Enter to continue"></canvas></div>
@@ -738,6 +739,13 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(9.9);else{let t0;(
 const TXT={en:'ASTRIXE · DESIGN · CODE · LAUNCH · YOUR BUSINESS, BUILT ONLINE · START A PROJECT · ',mn:'ASTRIXE · ДИЗАЙН · КОД · НЭЭЛТ · БИЗНЕСЭЭ ОНЛАЙНД ГАРГААРАЙ · ХҮСЭЛТ ИЛГЭЭХ · '};
 let W=0,H=0,cw,ch,cols,rows,on=false,raf=0,last=0;
 const hash=(a,b,c)=>{const v=Math.sin(a*127.1+b*311.7+(c||0)*74.7)*43758.5453;return v-Math.floor(v)};
+const dim=(x,y,t)=>.085+.1*Math.max(0,Math.sin(x*.07+t*.9)+Math.sin(y*.19-t*.7)-.9);
+const ft=document.getElementById('s5'),cv2=document.createElement('canvas'),g2=cv2.getContext('2d');cv2.setAttribute('aria-hidden','true');ft.prepend(cv2);let FH=0,on2=false;
+function size2(){const D=Math.min(2,devicePixelRatio||1);FH=ft.clientHeight;cv2.width=ft.clientWidth*D;cv2.height=FH*D;g2.setTransform(D,0,0,D,0,0)}
+function draw2(now){const t=RM?0:now/1000,S=TXT[document.documentElement.lang]||TXT.en,top=H-1,n0=Math.floor(top/ch),n1=Math.ceil((top+FH)/ch);
+g2.clearRect(0,0,W,FH);g2.font='700 '+(ch-7)+'px ui-monospace,Menlo,Consolas,monospace';g2.textAlign='center';g2.textBaseline='middle';
+for(let x=0;x<cols;x++)for(let y=n0;y<n1;y++){const k=hash(x,y),tick=Math.floor(t*3+k*9),n=hash(x,y,tick),c=n<.06?'<>/{}#01'[Math.floor(hash(y,x,tick)*8)]:S[(x+y*29)%S.length];
+if(c===' ')continue;g2.fillStyle=n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+dim(x,y,t)+')';g2.fillText(c,x*cw+cw/2,y*ch+ch/2-top)}}
 function size(){const D=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight+1;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);cw=W<700?9:12;ch=W<700?15:19;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch)}
 function draw(now){const t=RM?0:now/1000,r=box.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.35))),S=TXT[document.documentElement.lang]||TXT.en;
 g.clearRect(0,0,W,H);g.font='700 '+(ch-7)+'px ui-monospace,Menlo,Consolas,monospace';g.textAlign='center';g.textBaseline='middle';
@@ -750,10 +758,13 @@ const d=y-f,k=hash(x,y),tick=Math.floor(t*3+k*9),n=hash(x,y,tick),c=n<.06?'<>/{}
 let col=null;
 if(d<0){if(k<(1+d/9)*.3)col=n<.05?'#FF5F1F':'rgba(20,20,20,'+(.25+(1+d/9)*.45)+')'}
 else if(d<6){if(k<(d+1)/7){g.fillStyle=n<.04?'#FF5F1F':'#141414';g.fillRect(x*cw,y*ch,cw+1,ch+1);col=k<.22?'#fff':'rgba(255,255,255,.35)'}else col=n<.05?'#FF5F1F':'#141414'}
-else col=n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+Math.max(.03,.16-(d-6)*.01)+')';
+else col=n<.012?'rgba(255,95,31,.8)':'rgba(255,255,255,'+Math.max(dim(x,y,t),.18-(d-6)*.01)+')';
 if(col&&c!==' '){g.fillStyle=col;g.fillText(c,x*cw+cw/2,y*ch+ch/2)}}}}
-function loop(now){if(!on){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<50)return;last=now;draw(now)}
+function loop(now){if(!on&&!on2){raf=0;return}raf=requestAnimationFrame(loop);if(now-last<50)return;last=now;if(on)draw(now);if(on2)draw2(now)}
 function side(){sn&&sn.classList.toggle('gone',box.getBoundingClientRect().top<innerHeight*.75)}
-new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf){size();raf=requestAnimationFrame(loop)}},{rootMargin:'100px'}).observe(box);
-addEventListener('scroll',side,{passive:true});addEventListener('resize',()=>{size();draw(performance.now());side()});size()})()</script>
+const run=()=>{if((on||on2)&&!raf){size();size2();raf=requestAnimationFrame(loop)}};
+new IntersectionObserver(e=>{on=e[0].isIntersecting;run()},{rootMargin:'100px'}).observe(box);
+new IntersectionObserver(e=>{on2=e[0].isIntersecting;run()},{rootMargin:'100px'}).observe(ft);
+new ResizeObserver(()=>{size2();draw2(performance.now())}).observe(ft);
+addEventListener('scroll',side,{passive:true});addEventListener('resize',()=>{size();size2();draw(performance.now());draw2(performance.now());side()});size();size2()})()</script>
 </body></html>
